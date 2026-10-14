@@ -1,0 +1,46 @@
+{
+  "id": "path1_dev120_prompt_selection_v1_20261012",
+  "claim_scope": "retrospective_development_selected_prompt_followup",
+  "prior_evaluation_results_inspected": true,
+  "untouched_validation": false,
+  "parent_policy_sha256": "2f99ad145e0cd86ac25b34b9b8018435cece401647bb55ffc3120ca5ad1898c4",
+  "parent_protocol_sha256": "42a3bdbe9851716491236c11fc308d257cab5915e6d6026bea3707daf4ef7e51",
+  "development_cases": 120,
+  "evaluation_cases": 904,
+  "development_templates": ["original", "current_task", "compare_options"],
+  "selection": {
+    "primary": "twelve_task_macro_full_chain_completion",
+    "secondary": "twelve_task_macro_correct_prefix_depth",
+    "tertiary": "twelve_task_macro_complete_anatomy_block_correctness",
+    "final_tiebreak": "earlier_candidate_in_development_templates",
+    "arithmetic": "exact_rational",
+    "missing_or_unparsed_answers": "incorrect",
+    "all_cases_retained": true
+  },
+  "fixed": ["controller", "thresholds", "gate_enablement", "evidence_provider", "public_inputs", "model_weights", "system_prompt", "full_history", "image_size", "generation_limits", "parser", "case_order"],
+  "changed": "evidence_user_query_template_only",
+  "evaluation": {
+    "arm": "single_development_selected_evidence_prompt",
+    "initial_prefix": "exact_sealed_parent_native_initial_history",
+    "new_suffix_calls": 5226,
+    "score_after_complete_output_seal": true,
+    "comparators": ["native", "vlm_plus_evidence", "always_tool", "selective_tool"],
+    "bootstrap_seed": 20261010,
+    "bootstrap_replicates": 10000,
+    "resampling": "paired_patient_cluster_task_macro"
+  },
+  "development": {
+    "initial_prefix": "one_fresh_native_initial_answer_per_case_shared_by_all_candidates",
+    "candidate_order": "development_templates",
+    "suffix_calls_per_candidate": 550,
+    "all_candidates_sealed_before_label_access": true,
+    "selection_location": "local",
+    "maximum_candidates": 3,
+    "prompt_iteration_after_selection": false
+  },
+  "inference_label_access": false,
+  "evaluation_labels_transferred": false,
+  "automatic_launch": false,
+  "manuscript_updates": false,
+  "not_queued": ["second_backbone", "Projection_matched_prefix", "VinDr_rerun", "call_budget_reruns", "selected_prompt_matched_prefix"]
+}

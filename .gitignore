@@ -228,3 +228,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Separate public release repository and local protected-data/review bundles.
+/anonymous-reproducibility/
+/external_vindr/
+/mentor_raw_outputs_20261012/
+/samples/
+/web/paper-explorer/data/
+/configs/baselines/*golden*.json
+/configs/path1_oracle_end_to_end_pilot.json
+/FINAL_SUBMISSION_AUDIT.md
+/docs/vindr_input_adapter_v4_launch.md
+/AVNT _ Research Doc Template Summer 2026.md
+/Algoverse AI Research_ Compute & API Access Policy.md
+/Setting up Azure to access models.md
+
+# Historical manuscript backups and LaTeX intermediates remain local.
+/wacv-2027-author-kit-template/archive/
+/wacv-2027-author-kit-template/generated/
+*.aux
+*.bbl
+*.blg
+*.brf
+*.out
+*.synctex.gz

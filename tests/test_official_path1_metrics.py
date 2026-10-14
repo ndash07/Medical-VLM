@@ -1,7 +1,5 @@
 from pathlib import Path
 
-import pytest
-
 from cxreason.data.cxreasonbench import CXReasonBenchPath1Loader
 from cxreason.evaluation.official_path1 import (
     export_case,
@@ -19,10 +17,6 @@ BENCHMARK = (
 MIMIC = WORKSPACE / "physionet.org/files/mimic-cxr-jpg/2.1.0/files"
 BASELINE = WORKSPACE / "outputs/medgemma4b_path1_reproduction"
 UNIFIED = WORKSPACE / "outputs/path1_inclusion_unified"
-requires_local_artifacts = pytest.mark.skipif(
-    not (BENCHMARK.exists() and MIMIC.exists() and BASELINE.exists() and UNIFIED.exists()),
-    reason="requires local CXReasonBench, MIMIC-CXR, and baseline artifacts",
-)
 
 
 def test_selected_attempts_keeps_accepted_retry_or_terminal_failure() -> None:
@@ -73,7 +67,6 @@ def test_selected_attempts_accepts_native_not_applicable_score() -> None:
     assert selected_attempts(row)["bodypart_0"]["evaluator_score"] == -2
 
 
-@requires_local_artifacts
 def test_exported_native_arm_matches_original_scoring_and_responses() -> None:
     loader = CXReasonBenchPath1Loader(BENCHMARK, MIMIC)
     case_path = next(
@@ -118,7 +111,6 @@ Alignment_refined: 32.74
     assert metric_deltas(metrics, metrics) == {key: 0.0 for key in metrics}
 
 
-@requires_local_artifacts
 def test_export_truncates_downstream_credit_after_incorrect_intermediate_stage() -> None:
     loader = CXReasonBenchPath1Loader(BENCHMARK, MIMIC)
     case_path = next(

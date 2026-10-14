@@ -1,0 +1,4 @@
+# Preserve published artifact and manuscript hashes across operating systems.
+paper_artifacts/** -text
+wacv-2027-author-kit-template/alternative.tex -text
+wacv-2027-author-kit-template/main.bib -text

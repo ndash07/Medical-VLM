@@ -1,0 +1,160 @@
+{
+  "analysis_is_posthoc": true,
+  "new_model_requests": 0,
+  "primary_arm": "selective_tool",
+  "source_policy_sha256": "2f99ad145e0cd86ac25b34b9b8018435cece401647bb55ffc3120ca5ad1898c4",
+  "source_summary_sha256": "737817e5e0d4a84e9385702b113b2a2264bd27749d4e5df36e47f4caa4349067",
+  "analysis_source_sha256": "c5beda21f456168fed00e903499ed9c57cc362db6a7ecf3981703e004e35281a",
+  "arms": {
+    "selective_tool": {
+      "request_only": {
+        "cases": 16,
+        "patients": 16,
+        "fully_correct_continuations": 0,
+        "first_failures": {
+          "later_anatomy": 16,
+          "measurement": 0,
+          "decision": 0,
+          "unparsed_or_illegal_reply": 0,
+          "missing_reply": 0,
+          "successful_continuation": 0
+        },
+        "next_turn_correct": 0
+      },
+      "request_plus_candidates": {
+        "cases": 27,
+        "patients": 27,
+        "fully_correct_continuations": 0,
+        "first_failures": {
+          "later_anatomy": 23,
+          "measurement": 4,
+          "decision": 0,
+          "unparsed_or_illegal_reply": 0,
+          "missing_reply": 0,
+          "successful_continuation": 0
+        },
+        "next_turn_correct": 4
+      },
+      "no_request": {
+        "cases": 15,
+        "patients": 15,
+        "fully_correct_continuations": 2,
+        "first_failures": {
+          "later_anatomy": 0,
+          "measurement": 9,
+          "decision": 3,
+          "unparsed_or_illegal_reply": 1,
+          "missing_reply": 0,
+          "successful_continuation": 2
+        },
+        "next_turn_correct": 5
+      }
+    },
+    "always_tool": {
+      "request_only": {
+        "cases": 16,
+        "patients": 16,
+        "fully_correct_continuations": 0,
+        "first_failures": {
+          "later_anatomy": 16,
+          "measurement": 0,
+          "decision": 0,
+          "unparsed_or_illegal_reply": 0,
+          "missing_reply": 0,
+          "successful_continuation": 0
+        },
+        "next_turn_correct": 0
+      },
+      "request_plus_candidates": {
+        "cases": 27,
+        "patients": 27,
+        "fully_correct_continuations": 0,
+        "first_failures": {
+          "later_anatomy": 23,
+          "measurement": 4,
+          "decision": 0,
+          "unparsed_or_illegal_reply": 0,
+          "missing_reply": 0,
+          "successful_continuation": 0
+        },
+        "next_turn_correct": 4
+      },
+      "no_request": {
+        "cases": 15,
+        "patients": 15,
+        "fully_correct_continuations": 2,
+        "first_failures": {
+          "later_anatomy": 0,
+          "measurement": 9,
+          "decision": 3,
+          "unparsed_or_illegal_reply": 1,
+          "missing_reply": 0,
+          "successful_continuation": 2
+        },
+        "next_turn_correct": 5
+      }
+    },
+    "tools_only": {
+      "request_only": {
+        "cases": 16,
+        "patients": 16,
+        "fully_correct_continuations": 0,
+        "first_failures": {
+          "later_anatomy": 16,
+          "measurement": 0,
+          "decision": 0,
+          "unparsed_or_illegal_reply": 0,
+          "missing_reply": 0,
+          "successful_continuation": 0
+        },
+        "next_turn_correct": 0
+      },
+      "request_plus_candidates": {
+        "cases": 27,
+        "patients": 27,
+        "fully_correct_continuations": 0,
+        "first_failures": {
+          "later_anatomy": 23,
+          "measurement": 4,
+          "decision": 0,
+          "unparsed_or_illegal_reply": 0,
+          "missing_reply": 0,
+          "successful_continuation": 0
+        },
+        "next_turn_correct": 4
+      },
+      "no_request": {
+        "cases": 15,
+        "patients": 15,
+        "fully_correct_continuations": 2,
+        "first_failures": {
+          "later_anatomy": 0,
+          "measurement": 9,
+          "decision": 3,
+          "unparsed_or_illegal_reply": 1,
+          "missing_reply": 0,
+          "successful_continuation": 2
+        },
+        "next_turn_correct": 5
+      }
+    }
+  },
+  "all_three_tool_arms_identical_case_level_partition": true,
+  "candidate_delivery": {
+    "request_cases": 43,
+    "actual_next_requests_verified": 43,
+    "candidate_images_per_next_turn": 4,
+    "reference_candidates_are_new_in_all_request_cases": true,
+    "new_distinct_image_hash_counts": {
+      "4": 43
+    },
+    "reference_image_types": {
+      "thoracic_width_heart": 16,
+      "heart": 43
+    },
+    "unique_candidate_images_rehashed": 344,
+    "routing": "Predefined benchmark sequence, not an adaptive retrieval service; native receives the same next candidate turn regardless of its preceding selection.",
+    "scope": "Saved request and byte-level delivery checks, not independent clinical adjudication or proof of model attention."
+  },
+  "interpretation": "Conditional post-hoc response-type strata; not randomized comparisons or independent replications."
+}

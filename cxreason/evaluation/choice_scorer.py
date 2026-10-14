@@ -71,13 +71,48 @@ def _semantic_letters(question: str, response: str) -> tuple[str, ...]:
         normalized = _normalize(option)
         if not normalized:
             continue
-        if normalized in {"yes", "no", "i don t know", "none of the above"}:
-            pattern = r"\b" + r"\s+".join(map(re.escape, normalized.split())) + r"\b"
-            if re.search(pattern, tail):
+        special = next(
+            (
+                phrase
+                for phrase in (
+                    "i don t know",
+                    "none of the above",
+                    "need new options",
+                )
+                if phrase in normalized
+            ),
+            None,
+        )
+        if normalized in {"yes", "no"} or special is not None:
+            target = special or normalized
+            pattern = r"\b" + r"\s+".join(map(re.escape, target.split())) + r"\b"
+            special_match = special is not None and re.match(pattern, tail) is not None
+            if special_match or (special is None and re.search(pattern, tail)):
                 matches.append(letter)
         elif len(normalized) >= 8 and normalized in tail:
             matches.append(letter)
     return tuple(dict.fromkeys(matches))
+
+
+def _bare_answer_letters(response: str) -> tuple[str, ...]:
+    """Parse a bare label line such as ``B``, ``B, H``, or ``BH``.
+
+    This deliberately examines only the first answer line and requires that the
+    complete line consist of labels and separators.  It therefore supports
+    terse VLM outputs without interpreting an ordinary leading article as an
+    option label.
+    """
+
+    tail = _answer_tail(response)
+    first_line = next((line.strip() for line in tail.splitlines() if line.strip()), "")
+    first_line = first_line.strip().rstrip(".")
+    if not first_line:
+        return ()
+    compact = re.sub(r"\s*(?:,|/|&|\band\b)\s*", "", first_line, flags=re.IGNORECASE)
+    compact = compact.strip("()[] ")
+    if not re.fullmatch(r"[a-j]{1,2}", compact, re.IGNORECASE):
+        return ()
+    return tuple(dict.fromkeys(letter.lower() for letter in compact))
 
 
 def selected_letters(question: str, response: str) -> tuple[tuple[str, ...], str]:
@@ -94,6 +129,9 @@ def selected_letters(question: str, response: str) -> tuple[tuple[str, ...], str
         )
     if explicit:
         return explicit, "letter"
+    bare = _bare_answer_letters(response)
+    if bare:
+        return bare, "bare_letter"
     return _semantic_letters(question, response), "option_text"
 
 

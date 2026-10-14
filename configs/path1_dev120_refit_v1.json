@@ -1,0 +1,46 @@
+{
+  "id": "path1_dev120_refit_v1_20261010",
+  "claim_scope": "retrospective_patient_disjoint_refitting_after_prior_benchmark_inspection",
+  "prior_design_exposure_remains": true,
+  "clean_room_reconstruction": false,
+  "split": {
+    "development": "first 10 entries of each task in the original dx_by_dicoms.json order",
+    "per_task": 10,
+    "purge": "exclude all remaining cases sharing a development patient or original-image content hash",
+    "selection_uses_outcomes": false
+  },
+  "visual_tasks": ["inclusion", "projection", "cardiomegaly"],
+  "other_tasks": "fixed protocol semantics, conditional final rules and explicit unsupported visual fallback; not full twelve-task visual support",
+  "reused_design": "existing public feature extractors, option syntax and protocol rules; prior benchmark influence is disclosed",
+  "excluded": ["historical per-case eligibility", "historical scored trajectories", "old fitted thresholds", "locally selected landmark checkpoints", "old candidate matchers", "old response caches"],
+  "segmenter": {
+    "path": "data/models/torchxrayvision/pspnet_chestxray_best_model_4.pth",
+    "sha256": "019b167eac6b729fc1bb92bbbc185fc1730aaa65819f4e3fe718186cadc044fc",
+    "logit_threshold": 0.0,
+    "status": "fixed publicly pretrained ChestX-Det; no local fine tuning"
+  },
+  "fitting": {
+    "positive_grid": [0.5, 0.6, 0.7, 0.8, 0.9, 0.95],
+    "negative_grid": [0.0, 0.1, 0.2, 0.3, 0.4],
+    "margin_grid": [0.0, 0.05, 0.1, 0.15, 0.2, 0.3],
+    "inclusion_margin_grid": [0.005, 0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 1.01],
+    "anatomy_objective": "maximize conclusive target turns with zero wrong selections on development reference-prefix contexts; ties prefer larger positive cutoff, smaller negative cutoff, larger gap",
+    "minimum_conclusive_patients": 3,
+    "inclusion_region_rule": "at least three positive development patients and one negative; maximize true certifications with zero false certifications; otherwise uncertified",
+    "numeric_rule": "unit-slope shift: median(reference-option midpoint minus raw proxy); residual envelope includes complete finite reference-option intervals on development; never shrink the envelope for coverage",
+    "minimum_numeric_patients": 3,
+    "numeric_mapping": "entire envelope must fit a unique legal option; Projection additionally requires a stable 0.3 rule",
+    "cardiomegaly_views": ["PA"],
+    "safety_boundary": "zero development errors is not a population safety guarantee; option ranges are benchmark labels, not independent continuous measurements"
+  },
+  "seed": 20261010,
+  "generation": {"image_size": 1024, "max_new_tokens": 4096, "sample_temperature": 0.7, "sample_top_p": 0.9, "offline_only": true},
+  "evidence_prompt": "one fixed current-stage/current-question anchor in public evidence; no selected option; declared before new evaluation, not claimed optimized or clean-room",
+  "arms": ["native", "tools_only", "vlm_plus_evidence", "always_tool", "selective_tool"],
+  "budget": {"tasks": ["inclusion", "projection"], "ceilings_per_task": [33, 45, 60, 90], "arms": ["retry_only", "sampled_plurality", "suffix_restart", "vlm_plus_evidence", "always_tool", "selective_tool"], "samples": 3, "charge_all_suffix_calls": true},
+  "matched_prefix": {"task": "cardiomegaly", "arms": ["native", "retry_only", "tools_only", "vlm_plus_evidence", "always_tool", "selective_tool"], "target": "first bodypart turn", "later_gates": false},
+  "timing": {"tasks": ["inclusion", "projection"], "cases_per_task": 5, "repetitions": 3},
+  "external": "do not tune on existing VinDr outcomes; new controller diagnosis rerun requires the same sealed public adapter inputs, not intermediate-chain validation",
+  "evaluation_labels": "retain locally; not included in Spark transfer; score only after all required outputs are sealed",
+  "manuscript_updates": false
+}

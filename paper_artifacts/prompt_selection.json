@@ -1,0 +1,43 @@
+{
+  "selected_candidate": "compare_options",
+  "metrics": {
+    "original": {
+      "task_macro_completion": 0.025,
+      "task_macro_depth": 0.9416666666666667,
+      "task_macro_anatomy_correct": 0.06666666666666667,
+      "exact_selection_key": [
+        "1/40",
+        "113/120",
+        "1/15"
+      ]
+    },
+    "current_task": {
+      "task_macro_completion": 0.041666666666666664,
+      "task_macro_depth": 1.0666666666666667,
+      "task_macro_anatomy_correct": 0.058333333333333334,
+      "exact_selection_key": [
+        "1/24",
+        "16/15",
+        "7/120"
+      ]
+    },
+    "compare_options": {
+      "task_macro_completion": 0.041666666666666664,
+      "task_macro_depth": 1.0833333333333333,
+      "task_macro_anatomy_correct": 0.08333333333333333,
+      "exact_selection_key": [
+        "1/24",
+        "13/12",
+        "1/12"
+      ]
+    }
+  },
+  "selected_utc": "2026-10-13T10:12:26.003056+00:00",
+  "protocol_sha256": "fb5cae3df0cd05520b6dae14e04c51c66e16cb6036b50bdf88edb41149f18478",
+  "development_output_seal_sha256": "e4c529e05f70af661d09a6e309f99c8d99fef69434457acf796dabeb056de3a8",
+  "policy_sha256": "2f99ad145e0cd86ac25b34b9b8018435cece401647bb55ffc3120ca5ad1898c4",
+  "development_cases": 120,
+  "evaluation_label_values_read": false,
+  "selection_uses_evaluation_results": false,
+  "prior_evaluation_results_inspected": true
+}

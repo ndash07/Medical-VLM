@@ -1,0 +1,98 @@
+{
+  "status": "fitted_development_only_not_validation",
+  "tasks": {
+    "inclusion": {
+      "anatomy": {
+        "min_dice": 0.6,
+        "max_special_dice": 0.0,
+        "min_dice_margin": 0.3,
+        "enabled": true,
+        "development_correct_turns": 10,
+        "development_wrong_turns": 0,
+        "conclusive_patients": 10
+      },
+      "measurement": {
+        "enabled": false,
+        "thresholds": {
+          "apex_right": 1.01,
+          "apex_left": 1.01,
+          "side_right": 1.01,
+          "side_left": 1.01,
+          "bottom_right": 1.01,
+          "bottom_left": 1.01
+        },
+        "development_support": {
+          "apex_right": {
+            "positive_patients": 10,
+            "negative_patients": 0,
+            "certifications": 0
+          },
+          "apex_left": {
+            "positive_patients": 10,
+            "negative_patients": 0,
+            "certifications": 0
+          },
+          "side_right": {
+            "positive_patients": 10,
+            "negative_patients": 0,
+            "certifications": 0
+          },
+          "side_left": {
+            "positive_patients": 10,
+            "negative_patients": 0,
+            "certifications": 0
+          },
+          "bottom_right": {
+            "positive_patients": 10,
+            "negative_patients": 0,
+            "certifications": 0
+          },
+          "bottom_left": {
+            "positive_patients": 10,
+            "negative_patients": 0,
+            "certifications": 0
+          }
+        }
+      }
+    },
+    "projection": {
+      "anatomy": {
+        "positive": 0.6,
+        "negative": 0.4,
+        "enabled": true,
+        "development_correct_turns": 9,
+        "development_wrong_turns": 0,
+        "conclusive_patients": 9
+      },
+      "measurement": {
+        "enabled": true,
+        "offset": 0.038878152327410626,
+        "residual_low": -0.23224807548877177,
+        "residual_high": 0.19775874665660545,
+        "patients": 10,
+        "samples": 20,
+        "boundary": "development option-label envelope; not independent clinical measurement or confidence interval"
+      }
+    },
+    "cardiomegaly": {
+      "anatomy": {
+        "positive": 0.8,
+        "negative": 0.4,
+        "enabled": true,
+        "development_correct_turns": 6,
+        "development_wrong_turns": 0,
+        "conclusive_patients": 6
+      },
+      "measurement": {
+        "enabled": false,
+        "reason": "insufficient_finite_development_intervals"
+      }
+    }
+  },
+  "prior_design_exposure_remains": true,
+  "development_cases": 120,
+  "protocol_sha256": "42a3bdbe9851716491236c11fc308d257cab5915e6d6026bea3707daf4ef7e51",
+  "development_public_sha256": "a90139e450c0430bf76beb277b6a25014b3abe4f7e685df521c6722f54175c43",
+  "development_labels_sha256": "2ee09c0c0dd965ea03ffdc1e62a15492cebda95f2be9b4bb4d03281e804c24be",
+  "development_features_sha256": "cec408248a67fc4aed60ac6973b48b2be3c72db2c4ff524d2c957339096e6e35"
+}

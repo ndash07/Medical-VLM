@@ -16,6 +16,39 @@ class ChoiceScorerTest(unittest.TestCase):
         self.assertEqual(result.score, 1)
         self.assertEqual(result.selected, ("b",))
 
+    def test_scores_bare_choice_letter_after_answer_marker(self) -> None:
+        result = score_choice(
+            stage="criteria",
+            question="Criterion? Options: (a) Width, (b) Angle",
+            answer="(b) Angle",
+            response="Answer: B",
+        )
+        self.assertEqual(result.score, 1)
+        self.assertEqual(result.selected, ("b",))
+
+    def test_scores_compact_projection_pair(self) -> None:
+        result = score_choice(
+            stage="measurement",
+            question="Options: (a) Right one, (b) Right two, (g) Left two, (h) Left three",
+            answer="(b) Right two, (h) Left three",
+            response="FINAL ANSWER: BH",
+        )
+        self.assertEqual(result.score, 1)
+        self.assertEqual(result.selected, ("b", "h"))
+
+    def test_scores_need_new_options_without_letter(self) -> None:
+        result = score_choice(
+            stage="criteria",
+            question=(
+                "Criterion? Options: (a) Width, (b) Need new options. "
+                "If none of the options apply, request new options."
+            ),
+            answer="(b) Need new options.",
+            response="Need new options.",
+        )
+        self.assertEqual(result.score, 1)
+        self.assertEqual(result.selected, ("b",))
+
     def test_detects_idk(self) -> None:
         result = score_choice(
             stage="init",

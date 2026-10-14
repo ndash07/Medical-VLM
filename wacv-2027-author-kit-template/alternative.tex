@@ -1,0 +1,433 @@
+% FABRIC @ WACV 2027: self-contained main paper; no appendix is permitted.
+% Prior draft: archive/alternative_before_fabric_focus_20261014.tex.
+% The class file and BibTeX database remain external, as required by the template.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[review,algorithms]{wacv}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% BEGIN EMBEDDED DEV120 REFIT RESULTS
+% Generated from outputs/path1_dev120_refit_v1_20261010/scoring/summary.json.
+% Verified source SHA-256: 737817e5e0d4a84e9385702b113b2a2264bd27749d4e5df36e47f4caa4349067.
+\newcommand{\RefitCompletionRows}{%
+Native & 7 & 0 & 0 & 1 & 8 & 0.81 \\
+Tools only & 0 & 0 & 0 & 0 & 0 & 0.00 \\
+VLM + evidence & 6 & 0 & 0 & 3 & 9 & 0.94 \\
+Always tool & 21 & 1 & 9 & 5 & 36 & 3.76 \\
+Selective tool & 19 & 2 & 10 & 1 & 32 & 3.33 \\
+}
+
+\newcommand{\RefitContrastRows}{%
+Native & 2.52 & [1.62, 3.48] & 24/0 \\
+Tools only & 3.33 & [2.32, 4.39] & 32/0 \\
+VLM + evidence & 2.39 & [1.38, 3.41] & 26/3 \\
+Always tool & -0.43 & [-1.50, 0.62] & 10/14 \\
+}
+
+\newcommand{\RefitBudgetRows}{%
+Blind retry & 9 & 9 & 9 & 8 \\
+Three-sample plurality & 7 & 8 & 6 & 6 \\
+Suffix restart & 8 & 8 & 7 & 5 \\
+VLM + evidence & 8 & 7 & 7 & 5 \\
+Always tool & 21 & 22 & 22 & 22 \\
+Selective tool & 16 & 19 & 20 & 21 \\
+}
+
+\newcommand{\RefitStageRows}{%
+\multicolumn{6}{l}{Inclusion ($n=84$)} \\
+Native & 35 & 12 & 37 & 37 & 0.73 \\
+Tools only & 84 & 35 & 0 & 0 & 1.42 \\
+VLM + evidence & 35 & 14 & 36 & 36 & 0.73 \\
+Always tool & 84 & 35 & 42 & 66 & 1.92 \\
+Selective tool & 84 & 35 & 39 & 62 & 1.87 \\
+\multicolumn{6}{l}{Projection ($n=77$)} \\
+Native & 1 & 0 & 3 & 69 & 0.01 \\
+Tools only & 77 & 66 & 0 & 0 & 1.86 \\
+VLM + evidence & 10 & 0 & 13 & 65 & 0.13 \\
+Always tool & 77 & 67 & 1 & 66 & 1.90 \\
+Selective tool & 77 & 67 & 2 & 67 & 1.92 \\
+\multicolumn{6}{l}{Cardiomegaly ($n=75$)} \\
+Native & 36 & 0 & 15 & 48 & 0.48 \\
+Tools only & 75 & 49 & 0 & 0 & 1.65 \\
+VLM + evidence & 36 & 0 & 26 & 54 & 0.48 \\
+Always tool & 75 & 50 & 12 & 61 & 1.91 \\
+Selective tool & 75 & 50 & 14 & 61 & 1.93 \\
+}
+
+\newcommand{\RefitMatchedRows}{%
+Native & 0 & 0 & 0 \\
+Blind retry & 1 & 0 & 0 \\
+Tools only & 58 & 2 & 2 \\
+VLM + evidence & 0 & 0 & 0 \\
+Always tool & 58 & 2 & 2 \\
+Selective tool & 58 & 2 & 2 \\
+}
+
+\newcommand{\RefitCostRows}{%
+Native & 6,130 & 12.111 & 0 \\
+Tools only & 904 & 0.480 & 904 \\
+VLM + evidence & 6,130 & 19.461 & 0 \\
+Always tool & 3,263 & 7.348 & 0 \\
+Selective tool & 6,130 & 12.062 & 0 \\
+}
+
+% END EMBEDDED DEV120 REFIT RESULTS
+
+% BEGIN EMBEDDED POSTHOC CARRYTHROUGH RESULTS
+% Source: outputs/path1_dev120_carrythrough_v1_20261012/summary.json
+% Verified source SHA-256: 6e272b1cccef7512aa5676557155bbaf7a0774455504b552239160941691502f.
+\newcommand{\CarryFailureRows}{%
+Later anatomy & 39 \\
+Measurement & 13 \\
+Decision & 3 \\
+Missing reply & 0 \\
+Unparsed/illegal reply & 1 \\
+Correct continuation & 2 \\
+}
+% END EMBEDDED POSTHOC CARRYTHROUGH RESULTS
+
+% BEGIN EMBEDDED CURRENT VINDR EXECUTION AUDIT
+% Source: outputs/vindr_dev120_reused100_v2_20261013/scoring/summary.json
+% Verified source SHA-256: 8d05d36544ef818c4de4e42ed81e695001baaef2ff9a12b848037d6694b7f444.
+% Interpretation: outputs/vindr_current_controller_audit_v1_20261014/audit.json.
+% Restricted measurement options invalidate diagnostic-method ranking.
+% Recorded correct counts: native 54, tools-only 0, dev-selected evidence 64,
+% always-tool 50, selective-tool 50 (all denominators 100).
+% END EMBEDDED CURRENT VINDR EXECUTION AUDIT
+
+% BEGIN EMBEDDED DEVELOPMENT-SELECTED PROMPT FOLLOW-UP
+% Source: outputs/path1_dev120_prompt_selection_v1_20261012/scoring/summary.json
+% Verified source SHA-256: 94f4f0b456dded5657855acd6c1af6353d02f766512cebdd394068baacf94221.
+\newcommand{\SelectedPromptCompletionRow}{Evidence (dev-selected) & 6 & 0 & 0 & 2 & 8 & 0.82 \\}
+\newcommand{\SelectedPromptContrastRow}{Evidence (dev-selected) & 2.50 & [1.48, 3.56] & 27/3 \\}
+% END EMBEDDED DEVELOPMENT-SELECTED PROMPT FOLLOW-UP
+
+\definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
+\providecommand{\wacvPaperID}{*****}
+\def\confName{WACV}
+\def\confYear{2027}
+\providecommand{\paperWorkshop}{FABRIC Workshop}
+\makeatletter
+\patchcmd{\@maketitle}{Algorithms Track}{\paperWorkshop}{}{\PackageError{manuscript}{Title workshop patch failed}{}}
+\patchcmd{\ESO@HookI}{Algorithms Track.}{\paperWorkshop.}{}{\PackageError{manuscript}{Header workshop patch failed}{}}
+\makeatother
+
+\title{Local Repair and Downstream Reliability in Medical VLMs:\\A Controlled Study}
+\author{Anonymous authors}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Does correcting an intermediate answer help a medical vision-language model complete the remaining steps? We study frozen MedGemma-4B on CXReasonBench using a matched-prefix intervention: retain the same earlier answers, change one anatomy answer, and continue without further tools. On 75 Cardiomegaly cases, direct selection raises target correctness from zero to 58, but only two branches have entirely correct continuations. Most first downstream failures occur at another anatomy turn. Complementary experiments compare prompting and direct selection with a shared evidence provider. Gates fitted on 120 development cases are frozen for 904 patient-disjoint evaluation cases. Across the 236 cases in three visual-adapter tasks, both selection policies complete 31 chains (13.1\%), versus seven (3.0\%) for native generation; full-cohort totals are 36 for always-tool and 32 for selective-tool, versus eight native. Neither a fixed nor a development-selected evidence prompt closes this completion gap. Always-tool leads the tested call ceilings, with no established benefit from querying before selection. These controlled comparisons show why local repair, downstream continuation and request cost must be evaluated separately.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Assessing an enlarged heart requires identifying boundaries, comparing widths and applying a criterion. A correct boundary need not yield a correct comparison, and a correct final answer can coexist with intermediate errors. Medical vision-language models (VLMs) therefore need checks beyond final labels and plausible explanations \citep{li2023llavamed,yan2025medhalltune,chang2025medheval}.
+
+CXReasonBench supplies structured questions about an initial diagnosis, criterion, anatomy, measurement or recognition, and final decision \citep{lee2025cxreasonbench}. Some tasks include refinement or repeated anatomy turns. We use its Path-1 framework to intervene on an answer and inspect the continuation, distinguishing local correctness from complete-chain success.
+
+Our architecture combines a frozen VLM, an image-evidence provider and deterministic task--stage gates. The provider computes masks and geometry; gates map this evidence and protocol rules to displayed options. Evidence prompting asks the VLM to choose, whereas direct selection returns a conclusive option. Selective intervention first queries the VLM before preserving or replacing its answer. Accepted answers enter the history for subsequent stages.
+
+We ask three questions. \emph{RQ1:} Does correcting one anatomy answer improve the dependent continuation? \emph{RQ2:} How does direct selection compare with evidence prompting, and does querying before selection help? \emph{RQ3:} What request and token costs accompany these choices? The matched-prefix experiment holds earlier answers fixed and removes later gates (Figure~\ref{fig:pipeline}). The five-arm comparison holds the generator and evidence provider fixed, with a separate development-selected prompt follow-up. The budget control fixes the additional-call allowance. These controls address different questions; none substitutes local accuracy for complete-chain success.
+
+Our contribution is a controlled study of the boundary between answer repair and downstream reliability, rather than a new diagnostic system. First, correcting 58 anatomy targets yields only two fully correct native continuations; a post-hoc analysis locates most earliest failures at a later anatomy turn. Second, selection throughout a chain improves benchmark-reference completion over the tested prompts, but querying before selection has no established advantage. Third, call-budget controls expose the cost of that extra query. We retain CXReasonBench's stage and completion outcomes and audit raw selections to distinguish individual-answer errors from multi-turn block failures.
+
+\begin{figure*}[t]\centering
+\resizebox{0.93\textwidth}{!}{%
+\begin{tikzpicture}[
+font=\sffamily\scriptsize,
+state/.style={draw=blue!65!black,fill=blue!7,rounded corners=2pt,minimum width=31mm,minimum height=11mm,align=center},
+action/.style={draw=teal!70!black,fill=teal!9,rounded corners=2pt,minimum width=32mm,minimum height=11mm,align=center},
+arrow/.style={-{Latex[length=2mm]},line width=0.7pt,draw=gray!75!black}]
+\node[state] (prefix) at (0,0) {Same image + saved prefix\\75 Cardiomegaly cases};
+\node[state] (native) at (4.2,0.9) {Native target answer\\0/75 correct};
+\node[action] (repair) at (4.2,-0.9) {Direct target selection\\58/75 correct};
+\node[state] (contn) at (8.4,0.9) {Native continuation\\No downstream gates};
+\node[action] (contr) at (8.4,-0.9) {Native continuation\\No downstream gates};
+\node[state] (outn) at (12.6,0.9) {Entire continuation\\0/75 correct};
+\node[action] (outr) at (12.6,-0.9) {Entire continuation\\2/75 correct};
+\draw[arrow] (prefix.east)--(native.west);
+\draw[arrow] (prefix.east)--(repair.west);
+\draw[arrow] (native)--(contn);
+\draw[arrow] (repair)--(contr);
+\draw[arrow] (contn)--(outn);
+\draw[arrow] (contr)--(outr);
+\end{tikzpicture}}
+\caption{Matched-prefix intervention: change one answer, then test its continuation. Earlier answers and downstream generation settings are fixed. Direct selection corrects 58 benchmark-scored anatomy-stage answers, including 43 requests for additional candidates (16 request-only), not 58 completed anatomical localizations. Only two branches answer every target-through-final question correctly. The three tool policies share these counts; Table~\ref{tab:refit-matched} reports all six arms.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Related Work}
+
+\paragraph{Medical VLMs and grounded evaluation.}
+MIMIC-CXR supports chest-radiograph research \citep{johnson2019mimic}, and LLaVA-Med adapts vision--language instruction following to biomedical images \citep{li2023llavamed}. MedHallTune studies hallucination mitigation through instruction tuning \citep{yan2025medhalltune}; MedHEval distinguishes visual misinterpretation, knowledge deficiency and context misalignment \citep{chang2025medheval}. These distinctions motivate examining observable answers at individual stages.
+
+ReXTrust estimates finding-level hallucination risk from hidden states, while RadFlag identifies inconsistent claims across sampled reports \citep{hardy2025rextrust,zhang2024radflag}. CXReasonBench exposes stage questions as intervention points \citep{lee2025cxreasonbench}. We retain its Path-1 questions and candidate panels; its guided Path 2 is outside this comparison.
+
+\paragraph{Verification and self-correction.}
+Chain-of-Verification separates generation, verification and revision \citep{dhuliawala2023chainofverification}, although intrinsic self-correction can fail without external feedback \citep{huang2024selfcorrect}. Tyen et al.\ distinguish locating an error from correcting a known error \citep{tyen2024llms}. Graph of Thoughts represents dependencies between generated information \citep{besta2024graph}. Our matched-prefix control asks whether a frozen VLM completes dependent steps correctly after one answer changes.
+
+\paragraph{Tool-augmented reasoning.}
+ReWOO separates reasoning from tool observations to reduce repeated prompting \citep{xu2023rewoo}. CXReasonAgent combines a language model with diagnostic tools and image evidence \citep{lee2026cxreasonagent}. We hold the evidence provider fixed to compare prompting with direct selection, then selection before versus after a native query.
+
+\section{Method}
+\label{sec:method}
+
+Here reasoning refers to observable answers and their dependence on earlier context. We do not inspect the VLM's hidden reasoning. Correctness below means agreement with benchmark references under the stated scorer.
+
+\paragraph{Experimental architecture.}
+The pipeline provides a common interface for changing how an answer is accepted while holding model weights and evidence construction fixed. The generator receives the current question, image and accepted history. A pretrained segmenter supplies masks to geometric adapters, and task--stage gates map available evidence to legal options. Accepted replacements enter the ordinary history before suffix regeneration. This modular design supports both intervention throughout a chain and a single intervention followed by native continuation.
+
+\subsection{Stage-wise intervention}
+
+For image $x$, frozen model $f_\theta$ and stage question $q_k$, the next answer depends on accepted history $h_{<k}$:
+\begin{equation}
+\hat{s}_k=f_\theta(x,q_k,h_{<k}).
+\end{equation}
+The initial diagnosis $s_0$ is shared across arms and never overwritten. Criterion, optional refinement, anatomy, measurement and final decision form the scored suffix. Replacing an answer retains earlier history and regenerates its dependent continuation.
+
+Let $y$ be the native option set, $e$ the separately computed evidence and $g_{t,k}(e)$ the evidence-to-option map. Write $C=1$ when the map yields a conclusive legal option set. The selective policy is
+\begin{equation}
+\pi_{t,k}(y,e)=
+\begin{cases}
+\textsc{preserve}(y), & C=1\ \land\ y=g_{t,k}(e),\\
+\textsc{select}(g_{t,k}(e)), & C=1\ \land\ y\ne g_{t,k}(e),\\
+\textsc{abstain}(y), & C=0.
+\end{cases}
+\label{eq:policy}
+\end{equation}
+Preservation means agreement with the tool map, not proof of correctness. Selection returns existing option letters and text. Abstention leaves an uncertified native answer unchanged and scored normally; tools-only instead stops. Blind retry is a separate control, not an additional corrective action in these primary policies.
+
+\subsection{Evidence and its dependencies}
+
+The primary controller uses a fixed publicly pretrained ChestX-Det segmenter through TorchXRayVision \citep{cohen2021torchxrayvision}, without local fine-tuning. Predictions come from raw radiographs. Anatomy adapters compare them with \emph{all} displayed candidates, not with a reference-selected candidate. The candidate overlays are the standard benchmark inputs. The added tool predictions are computed from the same radiograph outside the answering VLM.
+
+Inclusion compares candidate lung regions and computes six boundary margins. A margin can support visible coverage; its failure to certify coverage does not establish exclusion. Projection compares lung and scapula candidates and computes bilateral overlap proxies. Cardiomegaly compares predicted heart and lung-span geometry with candidate heart/chest panels. The span is a proxy, not independently measured inner-thoracic cardiothoracic ratio (CTR). Each adapter separates finding the relevant structures from measuring their relationship and applying the task rule.
+
+Criterion/refinement checks map public option text to fixed task protocol semantics. They are knowledge and option-mapping checks, not visual perception. Final checks apply a rule to the \emph{accepted} measurement answer; agreement establishes conditional consistency, not independent measurement correctness. Repeated anatomy turns additionally require compatible earlier anatomy certificates. Thus one selected target need not certify an entire anatomy block. Visual cells outside the three specified tasks are unsupported and use native fallback, or stop under tools-only.
+
+\subsection{Fitting and freezing the gates}
+
+The development allocation contains ten cases per task; only the 30 cases in the three visual-adapter tasks fit visual gates. Anatomy fitting maximizes conclusive turns subject to zero development errors and at least three distinct conclusive patients. Later turns require a preceding development-correct selection. The search uses positive overlap cutoffs $\{.50,.60,.70,.80,.90,.95\}$, negative cutoffs $\{.00,.10,.20,.30,.40\}$ and Inclusion gaps $\{.00,.05,.10,.15,.20,.30\}$, excluding invalid orders. Ties favor larger positive cutoffs, smaller negative cutoffs and larger gaps. Frozen anatomy settings are .60 minimum Dice, .30 gap and .00 special-option cutoff for Inclusion; positive/negative cutoffs are .60/.40 for Projection and .80/.40 for Cardiomegaly.
+
+Measurement gates require development support before activation. Inclusion needs three positive patients and one negative per boundary, but all ten development cases are positive; its gate remains disabled. Numeric gates require three patients and fit a median offset with unit slope, then an envelope covering the observed reference-option intervals. Selection requires this entire envelope to fit one legal option; Projection also requires stable rule mapping. Cardiomegaly lacks sufficient finite PA-view intervals and remains disabled. Projection uses offset .038878 and residual bounds $[-.232248,.197759]$, but makes no evaluation selections. These are option-label envelopes, not clinical confidence intervals. The resulting experiment therefore tests anatomy and protocol selection with generated measurement answers. Policy, fitting features and protocol are hashed before evaluation inference.
+
+\section{Experimental Setup}
+\label{sec:experiments}
+
+\subsection{Cohort and execution separation}
+
+Architecture and feature definitions were informed by prior inspection of all 1,200 benchmark cases. Thresholds and gate enablement were subsequently fitted only on 120 development cases and frozen before evaluation inference.
+
+We take the first ten entries per task from the original 1,200-case benchmark index, without ranking outcomes: 120 development cases from 75 patients. Excluding 176 remaining cases that share a development patient or original-image content hash leaves 904 evaluation cases from 419 patients. Development/evaluation patient and original-image hash overlap are both zero. Repeated patients within evaluation are retained and handled in clustered uncertainty estimates.
+
+The visual-adapter tasks contribute 84 Inclusion, 77 Projection and 75 Cardiomegaly cases, totaling 236; the other nine tasks contribute 668. The 161-case Inclusion/Projection cost controls and 75-case Cardiomegaly matched-prefix control are subsets of those 904 cases, not additional independent cohorts.
+
+The inference environment receives public inputs and development references; evaluation references are withheld until all outputs are saved and hashed. Inference never uses reference correctness for routing or stopping. Within-run replay requires an exact preceding text/image history. Audits check requests, stage order, accepted histories and budgets.
+
+\subsection{Shared generator and prompts}
+
+Frozen MedGemma-4B \citep{sellergren2025medgemma} runs in BF16 on NVIDIA GB10 with the same GPU-only runtime, 1024-pixel image inputs and at most 4,096 new tokens per request. Ordinary generation is deterministic. Sampled plurality and restart use temperature .7 and top-$p$ .9, with request-specific seeds derived from protocol seed 20261010. Cases retain public allocation order, not an ordering by correctness.
+
+The shared system prompt is:
+\begin{quote}\small
+You are a well-trained radiologist answering multiple-choice questions about a chest X-ray. Base your assessment solely on the chest X-ray itself, without considering labels or annotations in the upper corners. Rely purely on anatomical and radiographic features. Provide your response in the format: FINAL ANSWER: [YOUR FINAL ANSWER], including the letter of your choice followed by the selected option (e.g., FINAL ANSWER: (A) Yes). Always state your selected option first, then explain your reasoning if needed.
+\end{quote}
+The evidence prompt instructs the VLM to use supplied measurements, uncertainty and rules and treat unknown evidence as unknown. Its structured input names the current stage, repeats the question and adds:
+\begin{quote}\small
+Answer only this current multiple-choice question using its displayed option labels. Do not answer an earlier diagnosis or a different stage. Unknown evidence is not a negative finding.
+\end{quote}
+This fixed prompt is used in the original five-arm, matched-prefix and call-budget comparisons.
+
+\subsection{Matched-prefix control (RQ1)}
+
+All 75 Cardiomegaly cases branch from the exact saved native history before the first anatomy question. Six arms intervene only at that target: native, blind retry, tools-only, evidence prompting, always-tool and selective-tool. Later answers use native generation without additional gates. Tools-only here is target-only: an inconclusive target stops, but a selected target receives the same native continuation procedure. No cases are selected by earlier criterion correctness. All 450 case-arm records are sealed before scoring.
+
+We distinguish first-target correctness, correctness of \emph{every} target-through-final answer and full-chain completion including fixed earlier answers. A correct first target can be followed by a wrong later anatomy turn or measurement. The target-through-final endpoint avoids attributing every failed continuation solely to an earlier criterion error. All endpoints retain all 75 cases, including stopped branches.
+
+\paragraph{Post-hoc carry-through analysis.}
+After scoring, we classify the first non-correct downstream reply among cases where the native target is non-correct and intervention makes that target benchmark-correct. Selective-tool is the primary descriptive arm; the other arms are checked separately, not pooled. Failures are assigned chronologically to later anatomy, measurement or decision. Missing and unparsed/illegal replies receive separate categories, so each corrected-target branch is counted once even if several later stages fail.
+
+Carry-through is the fraction of corrected-target branches with an entirely correct target-through-final continuation; unconditional results retain all 75 cases. Post-hoc strata distinguish earlier criterion correctness and requests for new options (request-only, request plus selections, or no request). We use sealed replies and the frozen scorer, and audit subsequent candidate delivery through saved questions, histories and image hashes, without new inference.
+
+\subsection{Five-arm comparison (RQ2)}
+
+Native receives no extra evidence. Tools-only selects conclusive options and stops otherwise, making coverage part of its score. VLM-plus-evidence receives public measurements, gate/uncertainty information, rules and predicted-mask images, but not the controller's selected option. Always-tool selects before querying the VLM when conclusive and otherwise uses native fallback. Selective-tool first obtains a native answer, then preserves, replaces or passes through according to Equation~\ref{eq:policy}.
+
+Accepted histories can diverge despite a shared provider, and final evidence depends on the accepted measurement. Evidence queries remain in the prompting arm's history. Arm differences can reflect option mapping, prompt consumption, protocol knowledge and subsequent context, not just visual perception.
+
+\paragraph{Development-selected prompt follow-up.}
+To test sensitivity to the evidence instruction, a subsequent experiment compares three predefined user-query templates on all 120 development cases: the original prompt, an explicit current-task instruction, and an instruction to compare each option against the evidence. Selection maximizes task-macro completion, then prefix depth and anatomy-block correctness, with a fixed final tie-break. All candidate outputs are sealed before development scoring. The selected \texttt{compare\_options} prompt is frozen for fresh suffix generation on all 904 evaluation cases, retaining their saved native initial answers. Only the evidence user-query template changes; controller, system prompt, input images, history-construction procedure, generation settings and scorer remain fixed. Accepted histories can change as answers diverge. This is a follow-up to the original comparison, and its prompt is not substituted into the earlier matched-prefix or budget runs.
+
+\subsection{Call-budget controls and accounting (RQ3)}
+
+After common fresh native chains on 161 Inclusion/Projection cases, blind anatomical retry, three-sample plurality, sampled suffix restart and the three evidence-enabled VLM arms receive 33, 45, 60 or 90 additional calls \emph{per task}. Retry reconsiders the current anatomy question without changing earlier history. Plurality votes on complete legal option sets and breaks ties lexicographically. Restart samples the suffix after the common initial diagnosis.
+
+Every new retry, sample and divergent continuation is charged. An exact common-native replay requires no extra request beyond its already charged baseline. After a task's allowance is exhausted, unadmitted cases retain native outputs; branches interrupted during generation are incomplete. Admission follows fixed input order, not correctness. All 24 runs consume 66/90/120/180 additional calls across the two tasks. Adding the common 1,089-call native workflow gives 1,155/1,179/1,209/1,269 calls, respectively.
+
+Standalone costs count each arm's required calls, including shared initial diagnosis and native replays, with input/output tokens. They are not unique physical requests across shared arms. Call ceilings exclude tool compute and do not equate token or wall-clock budgets.
+
+\subsection{Scoring and uncertainty}
+
+Full-chain completion requires all criterion-through-final answers to score correct, including refinement and every repeated anatomy turn. The common initial diagnosis is outside this count, so completion is not final-diagnosis validation. Stopped or missing continuations receive no credit; all evaluation cases remain in denominators. One fixed deterministic option parser scores all arms, including multi-letter answers. We report raw benchmark-reference counts, not adjusted leaderboard scores or independently reviewed clinical correctness.
+
+Unconditional criterion/anatomy/measurement/decision block correctness credits a block even when an earlier one fails. Depth is the consecutive correct prefix across these four blocks, from 0 to 4. We adopt these outcomes from the structured benchmark framework rather than treat them as new metrics.
+
+Full-cohort contrasts use task-macro completion, averaging twelve within-task fractions. Percentage-point contrasts therefore differ from pooled count differences divided by 904. Paired 95\% intervals use 10,000 patient-cluster bootstrap replicates, seed 20261010, keeping each patient's cases across tasks together. Intervals quantify sampling variation for the specified design; they are not adjusted for multiple comparisons. Task-specific and matched-prefix counts are descriptive secondary analyses.
+
+\paragraph{Saved-output check.}
+We independently extract explicit option letters from all 798 anatomy replies in the original native and evidence-prompted arms across the three supported tasks. Comparing these with the frozen parser checks whether zero block scores arise from answer extraction or from the model's selections. We report individual-turn and entire-block correctness separately.
+
+\paragraph{Data use.}
+Our use of CXReasonBench and its underlying PhysioNet data, and VinDr-CXR, follows the applicable access agreements, research-use licences and consent-related restrictions \citep{lee2025cxreasonbench,johnson2019mimic,nguyen2022vindr}. No new patient data were collected.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Local correction and native continuation (RQ1)}
+
+From identical native prefixes on all 75 Cardiomegaly cases, tools-only, always-tool and selective-tool each produce 58 correct first-anatomy answers. Native and evidence prompting produce zero, and blind retry one (Table~\ref{tab:refit-matched}). Only two of 75 tool branches have every target-through-final answer correct; those same two are full-chain completions. Other arms have no fully correct continuation. The continuation endpoint excludes earlier criterion answers from scoring, so each unsuccessful branch fails at or after the target.
+
+Anatomy-stage correctness includes requesting missing candidates: 43 of the 58 corrected targets include ``Need new options,'' including 16 request-only answers. These are correct stage answers, not 58 completed anatomical localizations.
+
+Only the first anatomy turn changes; later generation remains native. Criterion mapping cannot explain the local improvement because earlier answers are fixed. With every native target wrong, this control tests correction and carry-through, not protection of correct targets.
+
+\begin{table}[t]\centering\small
+\caption{Matched-prefix control on the same 75 Cardiomegaly cases. Only the first anatomy turn is eligible for intervention; later generation is native. All columns count correctness out of 75. Continuation requires every target-through-final answer; full chain additionally requires the fixed earlier answers.}
+\label{tab:refit-matched}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}\toprule
+Arm & Target & Continuation & Full chain\\\midrule
+\RefitMatchedRows\bottomrule\end{tabular}}
+\end{table}
+
+\paragraph{Where corrected targets first fail (post-hoc).}
+Carry-through is $2/58=3.4\%$, versus unconditional continuation success of $2/75$. Later anatomy accounts for 39 of 56 unsuccessful branches (Table~\ref{tab:carry-failures}). Immediate next-turn correctness is 9/58, mixing 43 anatomy and 15 measurement turns. These are earliest scored failures, not internal causes. All three tool arms share the corrected cases and failure partition, not independent replications.
+
+\paragraph{Requests and selections have different remaining steps (post-hoc).}
+The 16 request-only targets yield no correct continuation; all first fail at later anatomy. The 27 targets combining requests with candidate selections also yield none: 23 first fail at anatomy and four at measurement. Of 15 targets without requests, two have correct continuations; nine first fail at measurement, three at decision and one has an illegal/unparsed measurement reply. All 43 request-containing branches receive four new candidate images in the next saved anatomy request, including the benchmark-reference candidates. These panels follow the predefined benchmark sequence, also used by native generation, rather than adaptive retrieval. Missing candidate delivery therefore does not explain these recorded failures. Different remaining turns prevent interpreting the strata as a causal comparison of requesting versus selecting.
+
+Low carry-through persists with correct earlier criteria: among those 36 cases, selection corrects 27 targets but only two continuations ($2/27=7.4\%$). Among the other 39 cases, 31 targets are corrected with no correct continuation.
+
+\begin{table}[t]\centering\small
+\caption{First downstream failure among 58 corrected Cardiomegaly targets under selective-tool (post-hoc). Each branch contributes once. Stage rows contain incorrect legal selections; the single unparsed/illegal reply is at measurement. Successful branches have no downstream failure.}
+\label{tab:carry-failures}
+\begin{tabular}{lr}\toprule
+First failure or success & Cases /58\\\midrule
+\CarryFailureRows\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Selection and evidence prompting (RQ2)}
+
+Across the 236 cases in the three visual-adapter tasks, always-tool and selective-tool each complete 31 chains (13.1\%), compared with seven (3.0\%) for native generation and six (2.5\%) for each evidence prompt. These descriptive rates identify the scope where visual intervention is supported, not a separate cohort or an isolated visual effect. We also retain all 904 cases in the full-cohort comparison below, including the nine tasks with unsupported visual stages.
+
+\paragraph{Full-cohort completion.}
+Always-tool completes 36/904 chains, selective-tool 32/904, evidence prompting 9/904 and native 8/904 (Table~\ref{tab:refit-completion}). Selective-minus-evidence is 2.39 task-macro percentage points (paired 95\% interval: 1.38--3.41), with 26 completion gains and three losses. Selective-minus-native is 2.52 points (1.62--3.48), with 24 gains and no completed-chain losses (Table~\ref{tab:refit-contrasts}). Absolute completion remains low under this fixed prompt and provider.
+
+\paragraph{Prompt selection changes local answers without closing the completion gap.}
+The development-selected prompt completes 8/904 chains: six Inclusion cases and two among the other nine tasks. Selective-tool exceeds this follow-up by 2.50 task-macro points (95\% interval: 1.48--3.56), with 27 gains and three losses. The selected prompt obtains 24/84 correct Inclusion anatomy blocks and one each on Projection and Cardiomegaly, compared with 14/84 and zero on the latter two tasks for the fixed prompt. It requires 6,130 standalone logical calls and 21.999 million input/output tokens. Local prompt improvements therefore do not translate into more complete chains in this comparison.
+
+\begin{table*}[t]\centering\small
+\caption{Full-chain completion on 904 patient-disjoint evaluation cases. VLM + evidence uses the original fixed prompt; the final row is the development-selected follow-up. Other nine tasks use native visual fallback, or stop under tools-only. Macro averages within-task completion (\%).}
+\label{tab:refit-completion}
+\begin{tabular}{lrrrrrr}\toprule
+Arm & Inclusion & Projection & Cardiomegaly & Other nine & Total & Macro (\%)\\
+Cases & 84 & 77 & 75 & 668 & 904 & \\\midrule
+\RefitCompletionRows\midrule
+\SelectedPromptCompletionRow\bottomrule\end{tabular}
+\end{table*}
+
+\begin{table}[t]\centering\small
+\caption{Selective-tool minus comparator: task-macro differences and paired patient-cluster 95\% intervals (percentage points). Gains/losses count completed cases. The always-tool interval spans zero; this is not equivalence.}
+\label{tab:refit-contrasts}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}\toprule
+Comparator & Difference & 95\% interval & Gains/losses\\\midrule
+\RefitContrastRows\midrule
+\SelectedPromptContrastRow\bottomrule\end{tabular}}
+\end{table}
+
+\paragraph{Querying before selection has no established benefit.}
+Selective-minus-always-tool is $-0.43$ task-macro points ($-1.50$--0.62), with ten completion gains and fourteen losses. Both complete 31/236 cases in the three visual-adapter tasks, distributed differently. The interval neither establishes superiority nor proves equivalence. Selective requires 6,130 standalone logical calls versus 3,263 for always-tool (Table~\ref{tab:refit-cost}); preservation is not a demonstrated cost-saving mechanism here. Zero completion losses against native also does not establish that no native-correct intermediate answer was harmed.
+
+\begin{table}[t]\centering\small
+\caption{Standalone logical VLM costs for the original five-arm comparison on 904 cases. Calls include initial diagnosis and required native queries/replays; tokens sum input and output (millions). Tool compute and pipeline latency are excluded.}
+\label{tab:refit-cost}
+\begin{tabular}{lrrr}\toprule
+Arm & Calls & Tokens (M) & Stopped\\\midrule
+\RefitCostRows\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Anatomy gains are not measurement repair.}
+Both selection policies obtain 67/77 correct Projection anatomy blocks and 50/75 Cardiomegaly anatomy blocks, versus zero for native and fixed evidence prompting (Table~\ref{tab:refit-stages}). Selective measurement correctness is only 2/77 on Projection and 14/75 on Cardiomegaly; fixed evidence prompting obtains 13/77 and 26/75. A higher anatomy count need not imply a higher measurement count.
+
+No main-arm measurement answer is directly selected by the tools. Inclusion and Cardiomegaly gates are disabled by development support requirements. Projection's enabled gate yields no conclusive evaluation measurement selection under its dependency and option-interval requirements. Measurement differences therefore occur under different histories and native/evidence-conditioned fallback, not certified measurement replacement. The controller demonstrates anatomy and protocol selection, not complete visual measurement support.
+
+Criterion mapping also contributes: both selection policies obtain 84/84, 77/77 and 75/75 correct criterion blocks. Improved depth partly reflects fixed semantic mapping rather than better image perception. Correct standalone decisions cannot rescue failed earlier blocks: native has 69/77 correct Projection decisions but no completed Projection chain.
+
+\begin{table}[t]\centering\small
+\caption{Original five-arm block correctness in the three visual-adapter tasks. C/A/M/D denote criterion (including refinement), complete anatomy block, measurement and decision. Depth credits the consecutive correct prefix (0--4). VLM + evidence uses the fixed prompt.}
+\label{tab:refit-stages}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}\toprule
+Arm & C & A & M & D & Depth\\\midrule
+\RefitStageRows\bottomrule\end{tabular}}
+\end{table}
+
+\paragraph{What do the zero anatomy cells mean?}
+The saved-output audit reproduces the original scores. On Projection, native and fixed evidence prompting answer 3/136 and 4/136 individual anatomy turns correctly; on Cardiomegaly, the counts are 5/130 and 10/130. Neither arm completes an entire anatomy block on these tasks, and both score zero on the first anatomy target. All 798 extracted anatomy selections agree with an independent explicit-letter check; two evidence-prompted Projection replies contain illegal labels. The pattern is therefore not explained by a parser dropping correct answers. For example, 55/75 Cardiomegaly first-target references include option E, ``Need new options,'' while native generation includes E once and fixed evidence prompting never does. These observations identify answer-selection bias; isolating its visual, instructional and history-dependent causes would require further controls.
+
+\paragraph{Coverage explains the tools-only floor.}
+Tools-only completes no chain and stops all 904 graphs. It supplies some correct criterion/anatomy answers on the three visual-adapter tasks but cannot certify a full suffix; elsewhere visual cells are unsupported. Zero completion is a combined coverage-and-correctness endpoint for this incomplete provider, not evidence that standalone tools generally cannot answer the benchmark. Giving it native fallback would change the policy being compared.
+
+\subsection{Request budgets (RQ3)}
+At 33/45/60/90 additional calls per task, always-tool completes 21/22/22/22 of 161 Inclusion/Projection cases, versus 16/19/20/21 for selective-tool (Table~\ref{tab:refit-budgets}). Selection before querying can leave more allowance for fallback/continuation than querying first. The common native chains complete seven cases.
+
+Retry, plurality, restart and fixed evidence prompting do not close this gap. Larger allowances can admit interventions that replace a successful native chain or exhaust the budget mid-chain, so completion need not increase monotonically. The ranking applies to the tested request allowances and fixed admission order.
+
+\begin{table}[t]\centering\small
+\caption{Completed chains out of 161 under additional-call ceilings per task. All runs include the common 1,089-call native workflow; additional totals are 66/90/120/180. Samples and divergent suffix generation are charged. Fixed order and native retention of unadmitted cases are shared.}
+\label{tab:refit-budgets}
+\begin{tabular}{lrrrr}\toprule
+Arm & 33 & 45 & 60 & 90\\\midrule
+\RefitBudgetRows\bottomrule\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\paragraph{What does an intermediate correction buy?}
+Correctly selecting available structures or requesting missing candidates leaves later steps unresolved. The response-type analysis locates later-anatomy failures in request-containing branches; branches without requests instead fail at measurement or decision. Even without requests, only 2/15 corrected targets have entirely correct continuations. These are benchmark-answer corrections, not independently verified repairs of visual perception.
+
+Selective-tool completes ten Cardiomegaly chains when gates remain available throughout the suffix. Earlier histories also differ in that run. Its advantage over target-only intervention therefore cannot be attributed to one downstream gate; the matched-prefix control specifically measures carry-through under native continuation.
+
+\paragraph{Evidence, answer selection and continuation are distinct.}
+Direct selection bypasses option choice at a conclusive gate, whereas prompting requires relating evidence to candidates and history. Prompt selection improves some anatomy blocks without increasing completion. The matched-prefix control likewise separates target correction from downstream success. Together, these results motivate reporting both the accuracy of an intervention and the accuracy of the continuation it induces; neither a repaired answer nor a correct final decision establishes a correct chain.
+
+\paragraph{Preservation remains a hypothesis.}
+Preservation could help when native answers are correct and tools are noisy, but the matched target has no correct answers to protect and the selective-versus-always interval spans zero. Querying first also costs requests: always-tool can use a conclusive option without paying for the answer it replaces. A preservation study therefore needs both correct native targets and fallible tool choices, alongside stage-level harm and complete-chain outcomes.
+
+\section{Limitations and Future Work}
+
+\paragraph{Limitations.}
+This controlled study uses one frozen VLM, a fixed evidence prompt and a follow-up selected from three development candidates. Visual adapters cover three of twelve tasks. Measurement gates make no direct selections in the primary evaluation; criterion gains partly reflect protocol mapping, and geometric proxies are not independently adjudicated clinical references. Absolute completion remains low, and the comparisons do not establish clinical utility. The matched target has no native-correct answers, limiting conclusions about preservation, and the first-failure breakdown is descriptive.
+
+A separate current-controller run on 100 previously inspected VinDr-CXR images \citep{nguyen2022vindr} exposed an adapter defect: it reused measurement options entirely above the PA decision threshold, forcing positive tool decisions. Independent answer extraction and frozen-rule replay confirmed this restricted answer space rather than a threshold or parser error. We therefore exclude that run from diagnostic-method comparisons and do not claim external validation.
+
+\paragraph{Future Work.}
+Future studies should separate criterion-only intervention from criterion-plus-anatomy intervention under matched histories, and extend the comparisons to additional VLMs and richer development-selected evidence interfaces. Label-independent external option inventories covering both outcomes, continuous measurements and independently annotated intermediate stages would support evaluation on previously unused cases. Interventions on initially correct answers and under noisy tool evidence would establish when selective preservation is useful.
+
+\paragraph{Conclusion.}
+Correcting an observable answer is not sufficient to make its continuation reliable: 58 corrected anatomy-stage answers yield only two entirely correct continuations under the same native continuation procedure. Selection throughout the chain improves benchmark-reference completion over the tested prompts, but querying before selection offers no established advantage over always-tool. The central lesson is to evaluate local repair, downstream continuation and request cost as distinct outcomes.
+
+% FABRIC: at most eight body pages; references are final content, no appendix.
+% Do not pad page count or alter template font/spacing settings.
+\clearpage
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{main}
+}
+\end{document}

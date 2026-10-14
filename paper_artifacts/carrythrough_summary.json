@@ -1,0 +1,213 @@
+{
+  "status": "sealed_matched_prefix_posthoc_analysis_completed",
+  "task": "cardiomegaly",
+  "analysis_is_posthoc": true,
+  "new_model_requests": 0,
+  "primary": {
+    "cases": 75,
+    "patients": 75,
+    "target_correct": 58,
+    "target_through_final_correct": 2,
+    "full_chain_complete": 2,
+    "corrected_targets": 58,
+    "corrected_target_patients": 58,
+    "first_failure_counts": {
+      "later_anatomy": 39,
+      "measurement": 13,
+      "decision": 3,
+      "missing_reply": 0,
+      "unparsed_or_illegal_reply": 1,
+      "successful_continuation": 2
+    },
+    "conditional_next_turn_correct": 9,
+    "conditional_next_turn_by_stage": {
+      "measurement": {
+        "corrected_targets": 15,
+        "next_turn_correct": 5
+      },
+      "bodypart": {
+        "corrected_targets": 43,
+        "next_turn_correct": 4
+      }
+    },
+    "carrythrough_successes": 2,
+    "carrythrough_percent": 3.4482758620689653,
+    "conditional_denominator": "native target score != 1 and intervention target score == 1"
+  },
+  "arms": {
+    "native": {
+      "cases": 75,
+      "patients": 75,
+      "target_correct": 0,
+      "target_through_final_correct": 0,
+      "full_chain_complete": 0,
+      "corrected_targets": 0,
+      "corrected_target_patients": 0,
+      "first_failure_counts": {
+        "later_anatomy": 0,
+        "measurement": 0,
+        "decision": 0,
+        "missing_reply": 0,
+        "unparsed_or_illegal_reply": 0,
+        "successful_continuation": 0
+      },
+      "conditional_next_turn_correct": 0,
+      "conditional_next_turn_by_stage": {},
+      "carrythrough_successes": 0,
+      "carrythrough_percent": null,
+      "conditional_denominator": "native target score != 1 and intervention target score == 1"
+    },
+    "retry_only": {
+      "cases": 75,
+      "patients": 75,
+      "target_correct": 1,
+      "target_through_final_correct": 0,
+      "full_chain_complete": 0,
+      "corrected_targets": 1,
+      "corrected_target_patients": 1,
+      "first_failure_counts": {
+        "later_anatomy": 0,
+        "measurement": 0,
+        "decision": 1,
+        "missing_reply": 0,
+        "unparsed_or_illegal_reply": 0,
+        "successful_continuation": 0
+      },
+      "conditional_next_turn_correct": 1,
+      "conditional_next_turn_by_stage": {
+        "measurement": {
+          "corrected_targets": 1,
+          "next_turn_correct": 1
+        }
+      },
+      "carrythrough_successes": 0,
+      "carrythrough_percent": 0.0,
+      "conditional_denominator": "native target score != 1 and intervention target score == 1"
+    },
+    "tools_only": {
+      "cases": 75,
+      "patients": 75,
+      "target_correct": 58,
+      "target_through_final_correct": 2,
+      "full_chain_complete": 2,
+      "corrected_targets": 58,
+      "corrected_target_patients": 58,
+      "first_failure_counts": {
+        "later_anatomy": 39,
+        "measurement": 13,
+        "decision": 3,
+        "missing_reply": 0,
+        "unparsed_or_illegal_reply": 1,
+        "successful_continuation": 2
+      },
+      "conditional_next_turn_correct": 9,
+      "conditional_next_turn_by_stage": {
+        "measurement": {
+          "corrected_targets": 15,
+          "next_turn_correct": 5
+        },
+        "bodypart": {
+          "corrected_targets": 43,
+          "next_turn_correct": 4
+        }
+      },
+      "carrythrough_successes": 2,
+      "carrythrough_percent": 3.4482758620689653,
+      "conditional_denominator": "native target score != 1 and intervention target score == 1"
+    },
+    "vlm_plus_evidence": {
+      "cases": 75,
+      "patients": 75,
+      "target_correct": 0,
+      "target_through_final_correct": 0,
+      "full_chain_complete": 0,
+      "corrected_targets": 0,
+      "corrected_target_patients": 0,
+      "first_failure_counts": {
+        "later_anatomy": 0,
+        "measurement": 0,
+        "decision": 0,
+        "missing_reply": 0,
+        "unparsed_or_illegal_reply": 0,
+        "successful_continuation": 0
+      },
+      "conditional_next_turn_correct": 0,
+      "conditional_next_turn_by_stage": {},
+      "carrythrough_successes": 0,
+      "carrythrough_percent": null,
+      "conditional_denominator": "native target score != 1 and intervention target score == 1"
+    },
+    "always_tool": {
+      "cases": 75,
+      "patients": 75,
+      "target_correct": 58,
+      "target_through_final_correct": 2,
+      "full_chain_complete": 2,
+      "corrected_targets": 58,
+      "corrected_target_patients": 58,
+      "first_failure_counts": {
+        "later_anatomy": 39,
+        "measurement": 13,
+        "decision": 3,
+        "missing_reply": 0,
+        "unparsed_or_illegal_reply": 1,
+        "successful_continuation": 2
+      },
+      "conditional_next_turn_correct": 9,
+      "conditional_next_turn_by_stage": {
+        "measurement": {
+          "corrected_targets": 15,
+          "next_turn_correct": 5
+        },
+        "bodypart": {
+          "corrected_targets": 43,
+          "next_turn_correct": 4
+        }
+      },
+      "carrythrough_successes": 2,
+      "carrythrough_percent": 3.4482758620689653,
+      "conditional_denominator": "native target score != 1 and intervention target score == 1"
+    },
+    "selective_tool": {
+      "cases": 75,
+      "patients": 75,
+      "target_correct": 58,
+      "target_through_final_correct": 2,
+      "full_chain_complete": 2,
+      "corrected_targets": 58,
+      "corrected_target_patients": 58,
+      "first_failure_counts": {
+        "later_anatomy": 39,
+        "measurement": 13,
+        "decision": 3,
+        "missing_reply": 0,
+        "unparsed_or_illegal_reply": 1,
+        "successful_continuation": 2
+      },
+      "conditional_next_turn_correct": 9,
+      "conditional_next_turn_by_stage": {
+        "measurement": {
+          "corrected_targets": 15,
+          "next_turn_correct": 5
+        },
+        "bodypart": {
+          "corrected_targets": 43,
+          "next_turn_correct": 4
+        }
+      },
+      "carrythrough_successes": 2,
+      "carrythrough_percent": 3.4482758620689653,
+      "conditional_denominator": "native target score != 1 and intervention target score == 1"
+    }
+  },
+  "tool_arms_have_same_corrected_case_set": true,
+  "tool_arms_have_same_first_failure_counts": true,
+  "tool_arms_pooled_as_independent_replications": false,
+  "interpretation": "earliest benchmark-noncorrect downstream reply; descriptive location, not clinical mechanism or causal efficacy",
+  "failure_order": "chronological after the target; missing/unparsed/illegal replies distinguished from noncorrect legal selections",
+  "percentage_uncertainty": "descriptive fraction; no inferential claim or independent-validation claim",
+  "source_policy_sha256": "2f99ad145e0cd86ac25b34b9b8018435cece401647bb55ffc3120ca5ad1898c4",
+  "source_protocol_sha256": "42a3bdbe9851716491236c11fc308d257cab5915e6d6026bea3707daf4ef7e51",
+  "source_summary_sha256": "737817e5e0d4a84e9385702b113b2a2264bd27749d4e5df36e47f4caa4349067",
+  "analysis_source_sha256": "cf445027622b4aed1fc03dcbff93ec39d4a0bd41c130bae1ac0db15bab8d82c0"
+}

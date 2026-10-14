@@ -7,3 +7,5 @@ accelerate>=1.0
 huggingface-hub>=0.30
 torchxrayvision==1.5.4
 requests>=2.31
+openai>=1.50
+python-dotenv>=1.0

@@ -3,6 +3,15 @@
 Training-free stage-gated diagnostic reasoning experiments for CXReasonBench
 Path 1.
 
+The current paper is
+[`alternative.tex`](wacv-2027-author-kit-template/alternative.tex), with the
+[verified submission PDF](wacv-2027-author-kit-template/submission/request_strata_20261014/alternative.pdf).
+The separate public review source repository is
+[local-repair-medical-vlms](https://github.com/SookX/local-repair-medical-vlms).
+Aggregate paper results and frozen configurations are available in
+[`paper_artifacts/`](paper_artifacts/). Protected case records, images and model
+weights remain local; tests that depend on those records require authorized data.
+
 For the consolidated implementation status, experimental results, accepted and
 rejected components, reproduction commands, and remaining work, see
 [`PROJECT_STATUS_SUMMARY.md`](PROJECT_STATUS_SUMMARY.md).
@@ -128,25 +137,49 @@ and oracle-gate interfaces.
 See `docs/image_free_implementation_summary.md` for the full image-free
 implementation summary.
 
-## Selective Path-1 consensus pipeline
+## Freeze and verify the MedGemma Path-1 baseline
 
-The repository includes native CXReasonBench Path-1 loading, MedGemma execution,
-stage-local repair, deterministic measurement geometry, confidence consensus,
-and the original-metric layout adapter. The frozen three-measurement development
-configuration is `configs/path1_three_measurement_consensus_v1.json`.
-
-Run the focused validation with:
+The completed 1,200-case baseline can be checked offline without loading
+MedGemma or using the GPU. To verify that its files still match the frozen
+manifest exactly:
 
 ```powershell
-python scripts\audit_path1_measurement_consensus_v2.py --task aortic_knob_enlargement --version v3
-python scripts\audit_path1_measurement_consensus_v2.py --task carina_angle --version v2
-python scripts\audit_path1_measurement_consensus_v2.py --task descending_aorta_enlargement --version v3
-python scripts\verify_path1_three_measurement_consensus_v1.py
+python scripts\verify_medgemma4b_path1_baseline.py
 ```
 
-The benchmark and model artifacts are intentionally not committed. See
-`docs/path1_12_task_completion_program.md` and `docs/PATH1_APPENDIX.md` for the
-claim boundary, ablations, and required local artifact layout.
+Use semantic mode for a refactored implementation that may serialize JSON
+differently but must preserve every response, score, route, and metric:
+
+```powershell
+python scripts\verify_medgemma4b_path1_baseline.py --mode semantic --output-dir PATH_TO_CANDIDATE_RUN
+```
+
+The native reusable components are:
+
+- `cxreason/data/cxreasonbench.py`: typed Path-1 cases, multi-round stages,
+  Stage 1.5, official questions, and ordered image paths.
+- `cxreason/modeling/medgemma_session.py`: the official system prompt,
+  multimodal history construction, image resizing, and greedy MedGemma session.
+
+The reproduction runner uses both modules directly. Its offline replay test
+feeds the 3,061 saved responses through the refactored code and requires exact
+equality for all 1,200 inference and scoring artifacts.
+
+The dynamic native controller is in `cxreason/path1/`. Its repair-stage selector
+accepts the paper labels `stage1`, `stage1.5`, `stage2`, `stage3`, `stage4`, or
+`all`. The initial diagnostic decision cannot be selected for repair. This
+supports single-stage, cumulative, and leave-one-stage-out ablations without
+changing the execution implementation.
+
+Run the small real-model conditional oracle-repair diagnostic with:
+
+```powershell
+python scripts\run_path1_oracle_stage_probe.py --cases-per-stage 2 --max-attempts 2
+```
+
+Use `--dry-run` to inspect the deterministic case selection without loading the
+model. See `docs/path1_oracle_stage_probe.md` for the first recorded result and
+its limitations.
 
 Render all task prompts:
 

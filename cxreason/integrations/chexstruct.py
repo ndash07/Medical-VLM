@@ -69,4 +69,3 @@ class CheXStructRepository:
         if not path.exists():
             raise FileNotFoundError(f"CheXStruct CSV not found: {path}")
         return pd.read_csv(path)
-

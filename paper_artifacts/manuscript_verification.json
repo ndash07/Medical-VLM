@@ -1,0 +1,14 @@
+{
+  "analysis_posthoc": true,
+  "new_inference": false,
+  "body_pages": 8,
+  "reference_pages": 1,
+  "latex_warnings": [],
+  "bibtex_warnings": 0,
+  "embedded_primary_results_unchanged": true,
+  "source_sha256": "a3fdbed363b593187036cf1737135b3e377ba861b01ba64b7ee8cc99d59407c5",
+  "analysis_summary_sha256": "fdf95ed421add1790c55a55e7b3294865943cb38d277f63a91eff9f0f4ff0c20",
+  "pdf": "wacv-2027-author-kit-template\\submission\\request_strata_20261014\\alternative.pdf",
+  "pdf_sha256": "984c33c5a1c509539b716709cccd17c2b9ee6ddc83507e06d0b7d4bd4b22c3cf",
+  "paper_id_pending": true
+}

@@ -1,0 +1,201 @@
+{
+  "cases": 904,
+  "completed": 8,
+  "by_task": {
+    "aortic_knob_enlargement": {
+      "cases": 73,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        37,
+        1,
+        12,
+        44
+      ],
+      "mean_depth": 0.5205479452054794
+    },
+    "ascending_aorta_enlargement": {
+      "cases": 73,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        35,
+        0,
+        37,
+        37
+      ],
+      "mean_depth": 0.4794520547945205
+    },
+    "cardiomegaly": {
+      "cases": 75,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        38,
+        1,
+        23,
+        49
+      ],
+      "mean_depth": 0.52
+    },
+    "carina_angle": {
+      "cases": 73,
+      "completed": 2,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        37,
+        8,
+        15,
+        50
+      ],
+      "mean_depth": 0.6712328767123288
+    },
+    "descending_aorta_enlargement": {
+      "cases": 74,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        39,
+        0,
+        15,
+        40
+      ],
+      "mean_depth": 0.527027027027027
+    },
+    "descending_aorta_tortuous": {
+      "cases": 74,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        40,
+        4,
+        23,
+        41
+      ],
+      "mean_depth": 0.5945945945945946
+    },
+    "inclusion": {
+      "cases": 84,
+      "completed": 6,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        35,
+        24,
+        33,
+        28
+      ],
+      "mean_depth": 0.9285714285714286
+    },
+    "inspiration": {
+      "cases": 77,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        16,
+        0,
+        21,
+        45
+      ],
+      "mean_depth": 0.2077922077922078
+    },
+    "mediastinal_widening": {
+      "cases": 76,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        41,
+        0,
+        16,
+        51
+      ],
+      "mean_depth": 0.5394736842105263
+    },
+    "projection": {
+      "cases": 77,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        16,
+        1,
+        7,
+        67
+      ],
+      "mean_depth": 0.22077922077922077
+    },
+    "rotation": {
+      "cases": 74,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        33,
+        0,
+        10,
+        52
+      ],
+      "mean_depth": 0.44594594594594594
+    },
+    "trachea_deviation": {
+      "cases": 74,
+      "completed": 0,
+      "incomplete_graphs": 0,
+      "block_correct": [
+        26,
+        0,
+        21,
+        21
+      ],
+      "mean_depth": 0.35135135135135137
+    }
+  },
+  "task_macro_completion_percent": 0.8235485975212002,
+  "candidate": "compare_options",
+  "selection_sha256": "d3ea3667c2a80613508984d7a182eeeb80b02a3f8ec7c79cfd793bd28a7bdc26",
+  "contrasts": {
+    "native": {
+      "task_macro_difference_pp": 0.014948901935203304,
+      "patient_cluster_interval95_pp": [
+        -0.5747126436781609,
+        0.6086773626324409
+      ],
+      "gains": 4,
+      "losses": 4,
+      "boundary": "sampling uncertainty only; not a correction for historical design exposure"
+    },
+    "vlm_plus_evidence": {
+      "task_macro_difference_pp": -0.1141552511415525,
+      "patient_cluster_interval95_pp": [
+        -0.916572650947651,
+        0.684006352466962
+      ],
+      "gains": 7,
+      "losses": 8,
+      "boundary": "sampling uncertainty only; not a correction for historical design exposure"
+    },
+    "always_tool": {
+      "task_macro_difference_pp": -2.9357008226871244,
+      "patient_cluster_interval95_pp": [
+        -4.1193037948886895,
+        -1.804428299243523
+      ],
+      "gains": 4,
+      "losses": 32,
+      "boundary": "sampling uncertainty only; not a correction for historical design exposure"
+    },
+    "selective_tool": {
+      "task_macro_difference_pp": -2.5030886161023154,
+      "patient_cluster_interval95_pp": [
+        -3.560835214232779,
+        -1.4841557365805889
+      ],
+      "gains": 3,
+      "losses": 27,
+      "boundary": "sampling uncertainty only; not a correction for historical design exposure"
+    }
+  },
+  "new_suffix_calls": 5226,
+  "standalone_logical_calls": 6130,
+  "standalone_logical_tokens": 21998849,
+  "claim_scope": "retrospective_development_selected_prompt_followup",
+  "untouched_validation": false,
+  "original_results_preserved": true
+}

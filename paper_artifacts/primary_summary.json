@@ -1,0 +1,1701 @@
+{
+  "status": "sealed_outputs_locally_scored",
+  "prior_design_exposure_remains": true,
+  "untouched_validation": false,
+  "arms": {
+    "native": {
+      "cases": 904,
+      "completed": 8,
+      "by_task": {
+        "aortic_knob_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            3,
+            0,
+            13,
+            45
+          ],
+          "mean_depth": 0.0410958904109589
+        },
+        "ascending_aorta_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            30,
+            0,
+            36,
+            36
+          ],
+          "mean_depth": 0.410958904109589
+        },
+        "cardiomegaly": {
+          "cases": 75,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            36,
+            0,
+            15,
+            48
+          ],
+          "mean_depth": 0.48
+        },
+        "carina_angle": {
+          "cases": 73,
+          "completed": 1,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            36,
+            17,
+            19,
+            43
+          ],
+          "mean_depth": 0.7534246575342466
+        },
+        "descending_aorta_enlargement": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            1,
+            0,
+            16,
+            50
+          ],
+          "mean_depth": 0.013513513513513514
+        },
+        "descending_aorta_tortuous": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            18,
+            6,
+            9,
+            39
+          ],
+          "mean_depth": 0.24324324324324326
+        },
+        "inclusion": {
+          "cases": 84,
+          "completed": 7,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            12,
+            37,
+            37
+          ],
+          "mean_depth": 0.7261904761904762
+        },
+        "inspiration": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            11,
+            0,
+            17,
+            47
+          ],
+          "mean_depth": 0.14285714285714285
+        },
+        "mediastinal_widening": {
+          "cases": 76,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            41,
+            0,
+            16,
+            44
+          ],
+          "mean_depth": 0.5394736842105263
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            1,
+            0,
+            3,
+            69
+          ],
+          "mean_depth": 0.012987012987012988
+        },
+        "rotation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            23,
+            0,
+            9,
+            50
+          ],
+          "mean_depth": 0.3108108108108108
+        },
+        "trachea_deviation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            14,
+            1,
+            18,
+            20
+          ],
+          "mean_depth": 0.1891891891891892
+        }
+      },
+      "task_macro_completion_percent": 0.8085996955859969,
+      "standalone_logical_calls": 6130,
+      "logical_input_tokens": 11802172,
+      "logical_output_tokens": 308808
+    },
+    "tools_only": {
+      "cases": 904,
+      "completed": 0,
+      "by_task": {
+        "aortic_knob_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 73,
+          "block_correct": [
+            73,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1.0
+        },
+        "ascending_aorta_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 73,
+          "block_correct": [
+            73,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1.0
+        },
+        "cardiomegaly": {
+          "cases": 75,
+          "completed": 0,
+          "incomplete_graphs": 75,
+          "block_correct": [
+            75,
+            49,
+            0,
+            0
+          ],
+          "mean_depth": 1.6533333333333333
+        },
+        "carina_angle": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 73,
+          "block_correct": [
+            73,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1.0
+        },
+        "descending_aorta_enlargement": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 74,
+          "block_correct": [
+            74,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1.0
+        },
+        "descending_aorta_tortuous": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 74,
+          "block_correct": [
+            74,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1.0
+        },
+        "inclusion": {
+          "cases": 84,
+          "completed": 0,
+          "incomplete_graphs": 84,
+          "block_correct": [
+            84,
+            35,
+            0,
+            0
+          ],
+          "mean_depth": 1.4166666666666667
+        },
+        "inspiration": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 77,
+          "block_correct": [
+            77,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1.0
+        },
+        "mediastinal_widening": {
+          "cases": 76,
+          "completed": 0,
+          "incomplete_graphs": 76,
+          "block_correct": [
+            76,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1.0
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 77,
+          "block_correct": [
+            77,
+            66,
+            0,
+            0
+          ],
+          "mean_depth": 1.8571428571428572
+        },
+        "rotation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 74,
+          "block_correct": [
+            74,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1.0
+        },
+        "trachea_deviation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 74,
+          "block_correct": [
+            74,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1.0
+        }
+      },
+      "task_macro_completion_percent": 0.0,
+      "standalone_logical_calls": 904,
+      "logical_input_tokens": 438004,
+      "logical_output_tokens": 42488
+    },
+    "vlm_plus_evidence": {
+      "cases": 904,
+      "completed": 9,
+      "by_task": {
+        "aortic_knob_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            36,
+            0,
+            14,
+            49
+          ],
+          "mean_depth": 0.4931506849315068
+        },
+        "ascending_aorta_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            34,
+            0,
+            36,
+            36
+          ],
+          "mean_depth": 0.4657534246575342
+        },
+        "cardiomegaly": {
+          "cases": 75,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            36,
+            0,
+            26,
+            54
+          ],
+          "mean_depth": 0.48
+        },
+        "carina_angle": {
+          "cases": 73,
+          "completed": 3,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            38,
+            6,
+            22,
+            53
+          ],
+          "mean_depth": 0.684931506849315
+        },
+        "descending_aorta_enlargement": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            26,
+            0,
+            20,
+            43
+          ],
+          "mean_depth": 0.35135135135135137
+        },
+        "descending_aorta_tortuous": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            41,
+            2,
+            24,
+            44
+          ],
+          "mean_depth": 0.581081081081081
+        },
+        "inclusion": {
+          "cases": 84,
+          "completed": 6,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            14,
+            36,
+            36
+          ],
+          "mean_depth": 0.7261904761904762
+        },
+        "inspiration": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            18,
+            0,
+            18,
+            43
+          ],
+          "mean_depth": 0.23376623376623376
+        },
+        "mediastinal_widening": {
+          "cases": 76,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            40,
+            0,
+            17,
+            50
+          ],
+          "mean_depth": 0.5263157894736842
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            10,
+            0,
+            13,
+            65
+          ],
+          "mean_depth": 0.12987012987012986
+        },
+        "rotation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            31,
+            0,
+            14,
+            53
+          ],
+          "mean_depth": 0.4189189189189189
+        },
+        "trachea_deviation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            15,
+            0,
+            20,
+            20
+          ],
+          "mean_depth": 0.20270270270270271
+        }
+      },
+      "task_macro_completion_percent": 0.9377038486627528,
+      "standalone_logical_calls": 6130,
+      "logical_input_tokens": 19147552,
+      "logical_output_tokens": 313721
+    },
+    "always_tool": {
+      "cases": 904,
+      "completed": 36,
+      "by_task": {
+        "aortic_knob_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            73,
+            0,
+            11,
+            63
+          ],
+          "mean_depth": 1.0
+        },
+        "ascending_aorta_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            73,
+            0,
+            38,
+            38
+          ],
+          "mean_depth": 1.0
+        },
+        "cardiomegaly": {
+          "cases": 75,
+          "completed": 9,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            75,
+            50,
+            12,
+            61
+          ],
+          "mean_depth": 1.9066666666666667
+        },
+        "carina_angle": {
+          "cases": 73,
+          "completed": 3,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            73,
+            19,
+            17,
+            51
+          ],
+          "mean_depth": 1.3424657534246576
+        },
+        "descending_aorta_enlargement": {
+          "cases": 74,
+          "completed": 1,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            74,
+            1,
+            16,
+            61
+          ],
+          "mean_depth": 1.0405405405405406
+        },
+        "descending_aorta_tortuous": {
+          "cases": 74,
+          "completed": 1,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            74,
+            2,
+            12,
+            54
+          ],
+          "mean_depth": 1.054054054054054
+        },
+        "inclusion": {
+          "cases": 84,
+          "completed": 21,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            84,
+            35,
+            42,
+            66
+          ],
+          "mean_depth": 1.9166666666666667
+        },
+        "inspiration": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            77,
+            0,
+            18,
+            42
+          ],
+          "mean_depth": 1.0
+        },
+        "mediastinal_widening": {
+          "cases": 76,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            76,
+            0,
+            10,
+            58
+          ],
+          "mean_depth": 1.0
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 1,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            77,
+            67,
+            1,
+            66
+          ],
+          "mean_depth": 1.896103896103896
+        },
+        "rotation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            74,
+            0,
+            13,
+            51
+          ],
+          "mean_depth": 1.0
+        },
+        "trachea_deviation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            74,
+            2,
+            22,
+            26
+          ],
+          "mean_depth": 1.027027027027027
+        }
+      },
+      "task_macro_completion_percent": 3.759249420208324,
+      "standalone_logical_calls": 3263,
+      "logical_input_tokens": 7150186,
+      "logical_output_tokens": 198283
+    },
+    "selective_tool": {
+      "cases": 904,
+      "completed": 32,
+      "by_task": {
+        "aortic_knob_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            73,
+            0,
+            14,
+            63
+          ],
+          "mean_depth": 1.0
+        },
+        "ascending_aorta_enlargement": {
+          "cases": 73,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            73,
+            0,
+            35,
+            35
+          ],
+          "mean_depth": 1.0
+        },
+        "cardiomegaly": {
+          "cases": 75,
+          "completed": 10,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            75,
+            50,
+            14,
+            61
+          ],
+          "mean_depth": 1.9333333333333333
+        },
+        "carina_angle": {
+          "cases": 73,
+          "completed": 1,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            73,
+            17,
+            19,
+            51
+          ],
+          "mean_depth": 1.2602739726027397
+        },
+        "descending_aorta_enlargement": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            74,
+            0,
+            16,
+            61
+          ],
+          "mean_depth": 1.0
+        },
+        "descending_aorta_tortuous": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            74,
+            4,
+            13,
+            50
+          ],
+          "mean_depth": 1.054054054054054
+        },
+        "inclusion": {
+          "cases": 84,
+          "completed": 19,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            84,
+            35,
+            39,
+            62
+          ],
+          "mean_depth": 1.869047619047619
+        },
+        "inspiration": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            77,
+            0,
+            19,
+            41
+          ],
+          "mean_depth": 1.0
+        },
+        "mediastinal_widening": {
+          "cases": 76,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            76,
+            0,
+            12,
+            57
+          ],
+          "mean_depth": 1.0
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 2,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            77,
+            67,
+            2,
+            67
+          ],
+          "mean_depth": 1.922077922077922
+        },
+        "rotation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            74,
+            0,
+            10,
+            53
+          ],
+          "mean_depth": 1.0
+        },
+        "trachea_deviation": {
+          "cases": 74,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            74,
+            1,
+            22,
+            22
+          ],
+          "mean_depth": 1.0135135135135136
+        }
+      },
+      "task_macro_completion_percent": 3.326637213623515,
+      "standalone_logical_calls": 6130,
+      "logical_input_tokens": 11731603,
+      "logical_output_tokens": 330538
+    }
+  },
+  "selective_contrasts": {
+    "native": {
+      "task_macro_difference_pp": 2.5180375180375183,
+      "patient_cluster_interval95_pp": [
+        1.6196001766215964,
+        3.484952563908985
+      ],
+      "gains": 24,
+      "losses": 0,
+      "boundary": "sampling uncertainty only; not a correction for historical design exposure"
+    },
+    "tools_only": {
+      "task_macro_difference_pp": 3.326637213623515,
+      "patient_cluster_interval95_pp": [
+        2.315051166574991,
+        4.388219898422272
+      ],
+      "gains": 32,
+      "losses": 0,
+      "boundary": "sampling uncertainty only; not a correction for historical design exposure"
+    },
+    "vlm_plus_evidence": {
+      "task_macro_difference_pp": 2.388933364960762,
+      "patient_cluster_interval95_pp": [
+        1.3767093379936453,
+        3.4075375233299483
+      ],
+      "gains": 26,
+      "losses": 3,
+      "boundary": "sampling uncertainty only; not a correction for historical design exposure"
+    },
+    "always_tool": {
+      "task_macro_difference_pp": -0.43261220658480926,
+      "patient_cluster_interval95_pp": [
+        -1.4982063724925447,
+        0.6230649766136391
+      ],
+      "gains": 10,
+      "losses": 14,
+      "boundary": "sampling uncertainty only; not a correction for historical design exposure"
+    }
+  },
+  "budget_runs": {
+    "retry_only_33": {
+      "cases": 161,
+      "completed": 9,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 9,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            14,
+            40,
+            37
+          ],
+          "mean_depth": 0.7976190476190477
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            1,
+            1,
+            3,
+            71
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 5.357142857142857,
+      "additional_physical_calls_by_task": {
+        "inclusion": 33,
+        "projection": 33
+      }
+    },
+    "sampled_plurality_33": {
+      "cases": 161,
+      "completed": 7,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 7,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            12,
+            38,
+            34
+          ],
+          "mean_depth": 0.7261904761904762
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            1,
+            0,
+            3,
+            68
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 4.166666666666666,
+      "additional_physical_calls_by_task": {
+        "inclusion": 33,
+        "projection": 33
+      }
+    },
+    "suffix_restart_33": {
+      "cases": 161,
+      "completed": 8,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 8,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            12,
+            40,
+            36
+          ],
+          "mean_depth": 0.75
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            1,
+            0,
+            2,
+            68
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 4.761904761904762,
+      "additional_physical_calls_by_task": {
+        "inclusion": 33,
+        "projection": 33
+      }
+    },
+    "vlm_plus_evidence_33": {
+      "cases": 161,
+      "completed": 8,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 8,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            14,
+            39,
+            32
+          ],
+          "mean_depth": 0.7738095238095238
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            3,
+            0,
+            3,
+            71
+          ],
+          "mean_depth": 0.03896103896103896
+        }
+      },
+      "task_macro_completion_percent": 4.761904761904762,
+      "additional_physical_calls_by_task": {
+        "inclusion": 33,
+        "projection": 33
+      }
+    },
+    "always_tool_33": {
+      "cases": 161,
+      "completed": 21,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 20,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            33,
+            41,
+            27
+          ],
+          "mean_depth": 1.2857142857142858
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 1,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            23,
+            23,
+            1,
+            74
+          ],
+          "mean_depth": 0.6233766233766234
+        }
+      },
+      "task_macro_completion_percent": 12.554112554112553,
+      "additional_physical_calls_by_task": {
+        "inclusion": 33,
+        "projection": 33
+      }
+    },
+    "selective_tool_33": {
+      "cases": 161,
+      "completed": 16,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 15,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            29,
+            39,
+            27
+          ],
+          "mean_depth": 1.130952380952381
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 1,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            10,
+            9,
+            2,
+            73
+          ],
+          "mean_depth": 0.2727272727272727
+        }
+      },
+      "task_macro_completion_percent": 9.577922077922079,
+      "additional_physical_calls_by_task": {
+        "inclusion": 33,
+        "projection": 33
+      }
+    },
+    "retry_only_45": {
+      "cases": 161,
+      "completed": 9,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 9,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            15,
+            39,
+            37
+          ],
+          "mean_depth": 0.8095238095238095
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            1,
+            1,
+            4,
+            71
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 5.357142857142857,
+      "additional_physical_calls_by_task": {
+        "inclusion": 45,
+        "projection": 45
+      }
+    },
+    "sampled_plurality_45": {
+      "cases": 161,
+      "completed": 8,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 8,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            12,
+            39,
+            36
+          ],
+          "mean_depth": 0.75
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            1,
+            0,
+            3,
+            68
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 4.761904761904762,
+      "additional_physical_calls_by_task": {
+        "inclusion": 45,
+        "projection": 45
+      }
+    },
+    "suffix_restart_45": {
+      "cases": 161,
+      "completed": 8,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 8,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            12,
+            40,
+            36
+          ],
+          "mean_depth": 0.75
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            1,
+            0,
+            2,
+            69
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 4.761904761904762,
+      "additional_physical_calls_by_task": {
+        "inclusion": 45,
+        "projection": 45
+      }
+    },
+    "vlm_plus_evidence_45": {
+      "cases": 161,
+      "completed": 7,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 7,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            14,
+            38,
+            32
+          ],
+          "mean_depth": 0.75
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            4,
+            0,
+            2,
+            72
+          ],
+          "mean_depth": 0.05194805194805195
+        }
+      },
+      "task_macro_completion_percent": 4.166666666666666,
+      "additional_physical_calls_by_task": {
+        "inclusion": 45,
+        "projection": 45
+      }
+    },
+    "always_tool_45": {
+      "cases": 161,
+      "completed": 22,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 21,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            39,
+            35,
+            42,
+            28
+          ],
+          "mean_depth": 1.380952380952381
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 1,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            30,
+            29,
+            1,
+            74
+          ],
+          "mean_depth": 0.7922077922077922
+        }
+      },
+      "task_macro_completion_percent": 13.14935064935065,
+      "additional_physical_calls_by_task": {
+        "inclusion": 45,
+        "projection": 45
+      }
+    },
+    "selective_tool_45": {
+      "cases": 161,
+      "completed": 19,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 18,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            35,
+            40,
+            23
+          ],
+          "mean_depth": 1.2738095238095237
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 1,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            13,
+            12,
+            2,
+            73
+          ],
+          "mean_depth": 0.35064935064935066
+        }
+      },
+      "task_macro_completion_percent": 11.363636363636363,
+      "additional_physical_calls_by_task": {
+        "inclusion": 45,
+        "projection": 45
+      }
+    },
+    "retry_only_60": {
+      "cases": 161,
+      "completed": 9,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 9,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            15,
+            39,
+            36
+          ],
+          "mean_depth": 0.8095238095238095
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            1,
+            2,
+            7,
+            70
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 5.357142857142857,
+      "additional_physical_calls_by_task": {
+        "inclusion": 60,
+        "projection": 60
+      }
+    },
+    "sampled_plurality_60": {
+      "cases": 161,
+      "completed": 6,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 6,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            11,
+            36,
+            34
+          ],
+          "mean_depth": 0.6904761904761905
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            1,
+            0,
+            3,
+            68
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 3.571428571428571,
+      "additional_physical_calls_by_task": {
+        "inclusion": 60,
+        "projection": 60
+      }
+    },
+    "suffix_restart_60": {
+      "cases": 161,
+      "completed": 7,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 7,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            12,
+            39,
+            36
+          ],
+          "mean_depth": 0.7261904761904762
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            1,
+            0,
+            2,
+            69
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 4.166666666666666,
+      "additional_physical_calls_by_task": {
+        "inclusion": 60,
+        "projection": 60
+      }
+    },
+    "vlm_plus_evidence_60": {
+      "cases": 161,
+      "completed": 7,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 7,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            14,
+            39,
+            33
+          ],
+          "mean_depth": 0.75
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            6,
+            0,
+            2,
+            72
+          ],
+          "mean_depth": 0.07792207792207792
+        }
+      },
+      "task_macro_completion_percent": 4.166666666666666,
+      "additional_physical_calls_by_task": {
+        "inclusion": 60,
+        "projection": 60
+      }
+    },
+    "always_tool_60": {
+      "cases": 161,
+      "completed": 22,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 21,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            44,
+            35,
+            41,
+            30
+          ],
+          "mean_depth": 1.4404761904761905
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 1,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            38,
+            35,
+            1,
+            72
+          ],
+          "mean_depth": 0.974025974025974
+        }
+      },
+      "task_macro_completion_percent": 13.14935064935065,
+      "additional_physical_calls_by_task": {
+        "inclusion": 60,
+        "projection": 60
+      }
+    },
+    "selective_tool_60": {
+      "cases": 161,
+      "completed": 20,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 19,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            38,
+            35,
+            40,
+            26
+          ],
+          "mean_depth": 1.3214285714285714
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 1,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            18,
+            16,
+            2,
+            73
+          ],
+          "mean_depth": 0.4675324675324675
+        }
+      },
+      "task_macro_completion_percent": 11.95887445887446,
+      "additional_physical_calls_by_task": {
+        "inclusion": 60,
+        "projection": 60
+      }
+    },
+    "retry_only_90": {
+      "cases": 161,
+      "completed": 8,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 8,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            35,
+            12,
+            37,
+            33
+          ],
+          "mean_depth": 0.75
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            1,
+            2,
+            6,
+            71
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 4.761904761904762,
+      "additional_physical_calls_by_task": {
+        "inclusion": 90,
+        "projection": 90
+      }
+    },
+    "sampled_plurality_90": {
+      "cases": 161,
+      "completed": 6,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 6,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            11,
+            35,
+            32
+          ],
+          "mean_depth": 0.6904761904761905
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            1,
+            0,
+            3,
+            68
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 3.571428571428571,
+      "additional_physical_calls_by_task": {
+        "inclusion": 90,
+        "projection": 90
+      }
+    },
+    "suffix_restart_90": {
+      "cases": 161,
+      "completed": 5,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 5,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            10,
+            40,
+            34
+          ],
+          "mean_depth": 0.6547619047619048
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            1,
+            0,
+            4,
+            69
+          ],
+          "mean_depth": 0.012987012987012988
+        }
+      },
+      "task_macro_completion_percent": 2.976190476190476,
+      "additional_physical_calls_by_task": {
+        "inclusion": 90,
+        "projection": 90
+      }
+    },
+    "vlm_plus_evidence_90": {
+      "cases": 161,
+      "completed": 5,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 5,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            35,
+            14,
+            38,
+            28
+          ],
+          "mean_depth": 0.7023809523809523
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 0,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            8,
+            0,
+            2,
+            73
+          ],
+          "mean_depth": 0.1038961038961039
+        }
+      },
+      "task_macro_completion_percent": 2.976190476190476,
+      "additional_physical_calls_by_task": {
+        "inclusion": 90,
+        "projection": 90
+      }
+    },
+    "always_tool_90": {
+      "cases": 161,
+      "completed": 22,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 21,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            54,
+            35,
+            41,
+            40
+          ],
+          "mean_depth": 1.5595238095238095
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 1,
+          "incomplete_graphs": 0,
+          "block_correct": [
+            55,
+            50,
+            1,
+            70
+          ],
+          "mean_depth": 1.3896103896103895
+        }
+      },
+      "task_macro_completion_percent": 13.14935064935065,
+      "additional_physical_calls_by_task": {
+        "inclusion": 90,
+        "projection": 90
+      }
+    },
+    "selective_tool_90": {
+      "cases": 161,
+      "completed": 21,
+      "by_task": {
+        "inclusion": {
+          "cases": 84,
+          "completed": 19,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            44,
+            35,
+            40,
+            29
+          ],
+          "mean_depth": 1.3928571428571428
+        },
+        "projection": {
+          "cases": 77,
+          "completed": 2,
+          "incomplete_graphs": 1,
+          "block_correct": [
+            24,
+            23,
+            2,
+            75
+          ],
+          "mean_depth": 0.6623376623376623
+        }
+      },
+      "task_macro_completion_percent": 12.608225108225108,
+      "additional_physical_calls_by_task": {
+        "inclusion": 90,
+        "projection": 90
+      }
+    }
+  },
+  "matched_prefix": {
+    "native": {
+      "cases": 75,
+      "target_correct": 0,
+      "target_through_final_correct": 0,
+      "full_chain_complete": 0
+    },
+    "retry_only": {
+      "cases": 75,
+      "target_correct": 1,
+      "target_through_final_correct": 0,
+      "full_chain_complete": 0
+    },
+    "tools_only": {
+      "cases": 75,
+      "target_correct": 58,
+      "target_through_final_correct": 2,
+      "full_chain_complete": 2
+    },
+    "vlm_plus_evidence": {
+      "cases": 75,
+      "target_correct": 0,
+      "target_through_final_correct": 0,
+      "full_chain_complete": 0
+    },
+    "always_tool": {
+      "cases": 75,
+      "target_correct": 58,
+      "target_through_final_correct": 2,
+      "full_chain_complete": 2
+    },
+    "selective_tool": {
+      "cases": 75,
+      "target_correct": 58,
+      "target_through_final_correct": 2,
+      "full_chain_complete": 2
+    }
+  },
+  "timing_and_external_not_in_this_report": true,
+  "policy_sha256": "2f99ad145e0cd86ac25b34b9b8018435cece401647bb55ffc3120ca5ad1898c4"
+}
